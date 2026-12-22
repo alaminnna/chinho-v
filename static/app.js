@@ -2,8 +2,8 @@
   "use strict";
 
   const TICK_COUNT = 24;
-  const SHORT_WARN_BN =
-    "সঠিক বিশ্লেষণের জন্য অন্তত ৮০–১০০ শব্দের বাংলা লেখা দিন।";
+  const SHORT_WARN_EN =
+    "Short text detected (< 80 words). Confidence scores are most reliable on full-length Bengali text (80–100+ words).";
   const SAMPLES = {
     human:
       "নিও প্রাইম (পূর্বে নিও ক্রিকেট নামে পরিচিত) ক্রীড়া বিনোদন বিষয়ক একটি চ্যানেল। চ্যানেলটি মূলত সহোদর চ্যানেল নিও স্পোর্টস + এর সাথে নিও স্পোর্টস হিসেবে চালু করা হয়েছিল। এই চ্যানেলটি ক্রিকেট নিবেদিত হিসেবে পুনরায় নিও ক্রিকেট নাম নিয়ে ২০০৮ সালের ২ এপ্রিল চালু করা হয়। এটি নিম্বাস কমিউনিকেশনস লিমিটেড এর একটি অংশ এবং মুম্বাই, ভারতে এর সদর দফতর অবস্থিত। চ্যানেলটি বিশ্বের প্রায় ৩০টির মত দেশে সম্প্রচারিত হয়ে থাকে। নিম্বাস বাংলাদেশে অনুষ্ঠিতব্য সকল আন্তর্জাতিক ক্রিকেট খেলা একচেটিয়া সম্প্রচারের অধিকার রয়েছে। ফুটবল: বুন্দেসলিগা - জার্মান জাতীয় ফুটবল লীগ - ১ম বিভাগ টেনিস: ফ্রেঞ্চ ওপেন (নিও স্পোর্টস এর সঙ্গে যোগদান করা হয়) মিক্সড মার্শাল আর্টস: সুপার এইট লীগ (হারায় ইএসপিএন স্টার স্পোর্টস) নিও স্পোর্টস",
@@ -99,13 +99,10 @@
     scriptTagEl.textContent = trimmed ? detectScript(trimmed) : "—";
 
     if (liveWarning) {
-      if (words > 0 && words < 30) {
-        liveWarning.innerHTML = `<span class="warn-tag"><span class="status-dot" aria-hidden="true"></span>LOW CONFIDENCE · SHORT INPUT</span> ${SHORT_WARN_BN}`;
-        liveWarning.classList.add("is-urgent");
-        liveWarning.hidden = false;
-      } else if (words > 0 && words < 80) {
-        liveWarning.textContent = SHORT_WARN_BN;
-        liveWarning.classList.remove("is-urgent");
+      if (words > 0 && words < 80) {
+        liveWarning.textContent = SHORT_WARN_EN;
+        liveWarning.classList.add("amber-warning");
+        liveWarning.classList.toggle("is-urgent", words < 30);
         liveWarning.hidden = false;
       } else {
         liveWarning.hidden = true;
@@ -130,15 +127,18 @@
     stateTag.textContent = active ? "SCANNING" : stateTag.dataset.last || "STANDBY";
   }
 
-  function renderMeter(probPct, isAi) {
+  function renderMeter(probPct, state, isLowRel) {
     const lit = Math.round((probPct / 100) * TICK_COUNT);
     meterTrack.setAttribute("aria-valuenow", String(Math.round(probPct)));
+    meterTrack.classList.toggle("is-low-rel", Boolean(isLowRel));
     ticks.forEach((tick, idx) => {
       tick.className = "tick";
       if (idx < lit) {
         setTimeout(() => {
           tick.classList.add("is-on");
-          if (isAi) tick.classList.add("is-ai");
+          if (state === "ai") tick.classList.add("is-ai");
+          else if (state === "uncertain") tick.classList.add("is-uncertain");
+          else tick.classList.add("is-human");
         }, idx * 12);
       }
     });
@@ -171,11 +171,28 @@
         return;
       }
 
-      const probPct = Math.max(0, Math.min(100, Number(data.probability) * 100));
-      const isAi = data.label === "AI";
-      const thr = Number(data.threshold_used ?? data.threshold ?? 0.65);
+      const prob = Math.max(0, Math.min(1, Number(data.probability)));
+      const probPct = prob * 100;
+      const wordCount = Number(data.word_count ?? 0);
+      const isLowRel = wordCount < 80;
+      const thr = 0.65;
+
+      // Honest 3-state verdict using 0.65 threshold
+      let state = "human";
+      let verdictText = "HUMAN";
+      if (prob >= 0.65) {
+        state = "ai";
+        verdictText = "AI-GENERATED";
+      } else if (prob >= 0.45) {
+        state = "uncertain";
+        verdictText = "UNCERTAIN / MIXED";
+      }
 
       probReadout.textContent = `${probPct.toFixed(1)}%`;
+      const reliabilityPill = $("reliabilityPill");
+      if (reliabilityPill) {
+        reliabilityPill.hidden = !isLowRel;
+      }
       if (resultModelPill && data.model_used) {
         resultModelPill.textContent = `${data.model_used.toUpperCase()} · ${Number(data.latency_ms).toFixed(1)} MS`;
       }
@@ -185,23 +202,19 @@
       if (badgeModel) badgeModel.textContent = `MODEL: ${data.model_used || selectedModel}`;
       if (badgeLatency) badgeLatency.textContent = `${Number(data.latency_ms).toFixed(1)} ms CPU`;
       if (badgeThr) badgeThr.textContent = `THRESHOLD: ${thr.toFixed(2)}`;
-      verdictPill.textContent = isAi ? "AI GENERATED" : "HUMAN WRITTEN";
-      verdictPill.className = `verdict-pill ${isAi ? "is-ai" : "is-human"}`;
+      verdictPill.textContent = verdictText;
+      verdictPill.className = `verdict-pill is-${state}`;
 
-      valWords.textContent = String(data.word_count);
-      valConfidence.textContent = String(data.confidence_tier);
+      valWords.textContent = String(wordCount);
+      valConfidence.textContent = isLowRel ? "LOW" : String(data.confidence_tier);
       valLatency.textContent = `${Number(data.latency_ms).toFixed(1)} ms`;
       valThreshold.textContent = thr.toFixed(2);
-      axisThreshold.textContent = `THR ${Math.round(thr * 100)}%`;
+      axisThreshold.textContent = `THR 65%`;
 
-      if (data.warning) {
-        if (data.word_count < 30) {
-          warningBox.innerHTML = `<span class="warn-tag"><span class="status-dot" aria-hidden="true"></span>LOW CONFIDENCE · SHORT INPUT</span> ${SHORT_WARN_BN}`;
-          warningBox.classList.add("is-urgent");
-        } else {
-          warningBox.textContent = data.warning;
-          warningBox.classList.remove("is-urgent");
-        }
+      if (isLowRel) {
+        warningBox.textContent = SHORT_WARN_EN;
+        warningBox.classList.add("amber-warning");
+        warningBox.classList.toggle("is-urgent", wordCount < 30);
         warningBox.hidden = false;
       } else {
         warningBox.hidden = true;
@@ -218,7 +231,7 @@
       standbyState.hidden = true;
       resultState.hidden = false;
 
-      requestAnimationFrame(() => renderMeter(probPct, isAi));
+      requestAnimationFrame(() => renderMeter(probPct, state, isLowRel));
     } catch (err) {
       if (err && err.name === "AbortError") return;
       showError("সার্ভারের সাথে সংযোগ করা যায়নি।");

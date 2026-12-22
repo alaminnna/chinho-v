@@ -3372,3 +3372,59 @@ body,
     gap: 0.85rem;
   }
 }
+
+/* 3-State Verdict Badges & Low Reliability Short-Text Polish */
+.prob-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.reliability-pill {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  background: rgba(217, 119, 6, 0.12);
+  color: #f59e0b;
+}
+
+.verdict-pill.is-human {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.verdict-pill.is-uncertain {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.verdict-pill.is-ai {
+  background: rgba(229, 57, 53, 0.16);
+  border-color: #e53935;
+  color: #ef5350;
+}
+
+.tick.is-on.is-human {
+  background: #10b981;
+}
+
+.tick.is-on.is-uncertain {
+  background: #f59e0b;
+}
+
+.tick.is-on.is-ai {
+  background: #e53935;
+}
+
+.meter-block.is-low-rel .meter-ticks {
+  opacity: 0.58;
+  transition: opacity 200ms ease;
+}

@@ -58,7 +58,7 @@
       <h1 class="bench-title">API REFERENCE</h1>
       <p class="bench-lead">
         Integrate Chinho v2 into any app with one HTTP request.
-        Base URL: <code id="baseUrl" class="inline-code">http://localhost:8080</code>
+        Base URL: <code id="baseUrl" class="inline-code">https://chinho.asf.run</code>
       </p>
     </section>
 
@@ -178,8 +178,8 @@
               <tr><td class="mono">label</td><td class="mono">string</td><td><code>"AI"</code> or <code>"HUMAN"</code></td></tr>
               <tr><td class="mono">confidence_tier</td><td class="mono">string</td><td><code>HIGH</code>, <code>MEDIUM</code>, or <code>LOW</code></td></tr>
               <tr><td class="mono">word_count</td><td class="mono">int</td><td>Detected word count</td></tr>
-              <tr><td class="mono">threshold</td><td class="mono">float</td><td>Active cutoff (default <code>0.60</code>)</td></tr>
-              <tr><td class="mono">warning</td><td class="mono">string|null</td><td>Shown if text is under 30 words</td></tr>
+              <tr><td class="mono">threshold</td><td class="mono">float</td><td>Active cutoff (default <code>0.65</code>; <code>v4</code> uses <code>0.65</code> on &lt;80w, <code>0.50</code> on 80w+)</td></tr>
+              <tr><td class="mono">warning</td><td class="mono">string|null</td><td>Shown if text is under 80 words</td></tr>
               <tr><td class="mono">script_breakdown</td><td class="mono">object</td><td>Bengali / Latin / digit ratios</td></tr>
               <tr><td class="mono">signals</td><td class="mono">object</td><td>Burstiness, TTR, punctuation, tokens</td></tr>
               <tr><td class="mono">latency_ms</td><td class="mono">float</td><td>Server inference time in ms</td></tr>
