@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /api/
+Disallow: /api/detect
+Disallow: /api/stats
+Disallow: /api/model-info
 
-Sitemap: https://chinho.onrender.com/sitemap.xml
+Sitemap: https://chinho.asf.run/sitemap.xml

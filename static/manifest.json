@@ -1,7 +1,7 @@
 {
-  "name": "CHINHO V2.0 — Bengali AI Text Detector",
+  "name": "Chinho (চিহ্ন) — Bangla AI Checker & Bengali AI Text Detector",
   "short_name": "CHINHO",
-  "description": "Fast, minimal Bengali & Banglish AI vs. Human text detector (INT8 ONNX, 28 features, SentencePiece BPE).",
+  "description": "Free Bangla AI checker & Banglish AI text detector. Check if Bengali text is AI-generated (ChatGPT, Gemini, Claude) or human-written instantly.",
   "lang": "bn",
   "start_url": "/",
   "display": "standalone",
