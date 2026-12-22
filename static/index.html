@@ -13,9 +13,9 @@
   <link rel="alternate" hreflang="bn" href="https://chinho.asf.run/" />
   <link rel="alternate" hreflang="en" href="https://chinho.asf.run/" />
   <link rel="alternate" hreflang="x-default" href="https://chinho.asf.run/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="./manifest.json" />
 
   <meta property="og:type" content="website" />
@@ -208,20 +208,20 @@
         <span class="micro-label muted">UPDATED <time datetime="2026-12-23">2026-12-23</time></span>
       </div>
 
-      <div class="arch-flow">
-        <article class="arch-step">
+      <div class="faq-grid">
+        <article class="faq-card">
           <span class="micro-label muted">Q1</span>
           <h3 class="arch-title">What is Chinho (চিহ্ন) Bangla AI Checker?</h3>
           <p class="arch-desc">Chinho is a free, open-source Bangla and Banglish AI text detector built with Rust, Axum, and quantized INT8 ONNX models. Unlike large GPU-only classifiers, Chinho runs a 6.79 MB hybrid transformer paired with 28 length-debiased stylometric features to estimate whether Bengali text is AI-generated or human-written in milliseconds.</p>
         </article>
 
-        <article class="arch-step">
+        <article class="faq-card">
           <span class="micro-label muted">Q2</span>
           <h3 class="arch-title">How do I check if Bangla text is AI-generated?</h3>
           <p class="arch-desc">Open the Chinho detector, paste at least 80 to 100 words of Bengali or Banglish text, choose a model (Chinho v4 is recommended), and click Analyze. Chinho returns an AI probability score, a Human or AI verdict, sentence burstiness metrics, lexical diversity, and script ratios instantly.</p>
         </article>
 
-        <article class="arch-step">
+        <article class="faq-card">
           <span class="micro-label muted">Q3</span>
           <h3 class="arch-title">Why use Chinho over GPTZero, QuillBot &amp; ZeroGPT?</h3>
           <p class="arch-desc">Global checkers like GPTZero, QuillBot, ZeroGPT, and Copyleaks are tuned mostly for English and often produce false alarms on formal Bengali. Chinho is built specifically for Bangla and Banglish with 28 length-debiased stylometric features, no login, zero data storage, and downloadable INT8 ONNX models (4.2–7.3 MB).</p>

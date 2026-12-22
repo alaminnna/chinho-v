@@ -3341,3 +3341,34 @@ body,
   border-radius: 50%;
   flex-shrink: 0;
 }
+
+/* Clean 3-column FAQ Grid (Landing Page GEO section) */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.faq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  transition: border-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-card:hover {
+  border-color: var(--text-muted, var(--muted));
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
