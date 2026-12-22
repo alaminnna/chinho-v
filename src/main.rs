@@ -120,6 +120,7 @@ async fn main() {
         .route_service("/benchmarks", ServeFile::new(cfg.static_dir.join("benchmarks.html")))
         .route_service("/models", ServeFile::new(cfg.static_dir.join("models.html")))
         .route_service("/api", ServeFile::new(cfg.static_dir.join("api.html")))
+        .route_service("/about", ServeFile::new(cfg.static_dir.join("about.html")))
         .route_service("/data/benchmarks.json", ServeFile::new("data/benchmarks.json"))
         .merge(detect_route)
         .merge(download_routes)

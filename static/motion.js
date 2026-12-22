@@ -38,6 +38,14 @@
       desktopOnly: true,
       icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>`,
     },
+    {
+      key: "about",
+      label: "ABOUT",
+      desktopLabel: "About",
+      href: "/about",
+      desktopOnly: true,
+      icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+    },
   ];
 
   const reduceMotion =
@@ -53,6 +61,7 @@
     if (p === "/benchmarks") return 2;
     if (p === "/models") return 3;
     if (p === "/api") return 4;
+    if (p === "/about") return 5;
     return 0;
   }
 

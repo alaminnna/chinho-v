@@ -11,6 +11,7 @@ Canonical URL: https://chinho.asf.run/
 - [Benchmarks](https://chinho.asf.run/benchmarks): Verified evaluation results on the 12,000-row Bengali test set and the 120-sample hard head-to-head benchmark comparing Chinho v4, v3 Flash, and v2 against zero-shot BanglaBERT, XLM-RoBERTa-base, and mBERT.
 - [Download Models](https://chinho.asf.run/models): Direct streaming downloads for `chinho_v4_release.zip` (6.01 MB), `chinho_v3_release.zip` (3.77 MB), and `chinho_v2_release.zip` (6.43 MB) with SHA-256 checksums.
 - [REST API Docs](https://chinho.asf.run/api): API documentation and live tester for `POST /api/detect`, `GET /api/model-info`, and `GET /health`.
+- [About Chinho & Developer](https://chinho.asf.run/about): Project overview, 3-step pipeline, known limitations, and developer profile for Al A Min (Alaminnna).
 
 ## Models
 

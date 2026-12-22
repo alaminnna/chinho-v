@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Chinho (চিহ্ন) &amp; Developer — Al A Min</title>
+  <meta name="description" content="Learn how Chinho (চিহ্ন) detects AI-generated Bengali & Banglish text using a 6.79 MB INT8 ONNX model on Rust, and meet its creator Al A Min (Alaminnna)." />
+  <meta name="keywords" content="about chinho, al a min, alaminnna, bangla ai detector creator, bengali nlp project, rust onnx ai detector" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="canonical" href="https://chinho.asf.run/about" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Chinho (চিহ্ন)" />
+  <meta property="og:url" content="https://chinho.asf.run/about" />
+  <meta property="og:title" content="About Chinho (চিহ্ন) & Developer — Al A Min" />
+  <meta property="og:description" content="A lightweight Bengali & Banglish AI text detector built from scratch with INT8 ONNX and Rust by Al A Min (Alaminnna)." />
+  <meta property="og:image" content="https://chinho.asf.run/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="About Chinho — Bangla & Banglish AI Text Detector" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@alaminnna" />
+  <meta name="twitter:title" content="About Chinho (চিহ্ন) & Al A Min" />
+  <meta name="twitter:image" content="https://chinho.asf.run/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Chinho (চিহ্ন)",
+    "url": "https://chinho.asf.run/about",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Al A Min",
+      "alternateName": "Alaminnna",
+      "jobTitle": "AI Developer & Full-Stack Web Developer",
+      "url": "https://www.alaminnna.ami.bd/",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Dhaka, Bangladesh"
+      },
+      "sameAs": [
+        "https://github.com/alaminnna",
+        "https://linkedin.com/in/alaminnna",
+        "https://dev.to/alaminnna",
+        "https://alaminnna.hashnode.dev/",
+        "https://instagram.com/alaminnna"
+      ]
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand" aria-label="Chinho Home">
+        <img src="./logo.png" alt="Chinho logo" class="brand-logo" width="24" height="24" />
+        <span class="brand-word">CHINHO</span>
+        <span class="mono-pill">V4.0</span>
+      </a>
+      <nav class="topbar-right" aria-label="Primary navigation">
+        <a href="/detect" class="nav-link">DETECTOR</a>
+        <a href="/benchmarks" class="nav-link">BENCHMARKS</a>
+        <a href="/models" class="nav-link">MODELS</a>
+        <a href="/api" class="nav-link">API</a>
+        <a href="/about" class="nav-link is-active">ABOUT</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          <span id="themeLabel">LIGHT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell bench-main">
+    <!-- 1. ABOUT CHINHO -->
+    <section class="bench-hero">
+      <span class="micro-label muted">ABOUT · OPEN-SOURCE BENGALI AI DETECTION</span>
+      <h1 class="bench-title">ABOUT <span class="title-blood-red">CHINHO</span></h1>
+      <p class="bench-lead">
+        <strong>Chinho (চিহ্ন)</strong> is a lightweight, fast Bengali &amp; Banglish AI-generated text detector built completely from scratch — zero pretrained LLM weights. It runs a quantized <strong>INT8 ONNX</strong> model (<code>~6.79 MB</code>, <strong>Chinho v4</strong>) efficiently on CPU via <strong>Rust (<code>axum</code> + <code>ort</code>)</strong> with zero user text stored.
+      </p>
+      <div class="about-cta-row">
+        <a href="/detect" class="cta-btn cta-link">LAUNCH DETECTOR →</a>
+        <a href="/benchmarks" class="quiet-btn cta-link">VIEW BENCHMARKS</a>
+      </div>
+    </section>
+
+    <!-- 4 KEY HIGHLIGHT CARDS -->
+    <section class="kpi-strip" aria-label="Key project highlights">
+      <div class="kpi-card">
+        <span class="micro-label muted">MODEL SIZE</span>
+        <span class="kpi-big">~6.79 MB</span>
+        <span class="kpi-hint">Quantized INT8 ONNX (v4)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="micro-label muted">INFERENCE</span>
+        <span class="kpi-big">CPU-FIRST</span>
+        <span class="kpi-hint">Rust Axum + ORT · No GPU</span>
+      </div>
+      <div class="kpi-card">
+        <span class="micro-label muted">GUIDANCE</span>
+        <span class="kpi-big">80–100+ W</span>
+        <span class="kpi-hint">Most reliable word range</span>
+      </div>
+      <div class="kpi-card">
+        <span class="micro-label muted">EVALUATION</span>
+        <span class="kpi-big">OPEN OOD</span>
+        <span class="kpi-hint">Transparent 120-sample test</span>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT WORKS (3 SIMPLE STEPS) -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">01 / HOW IT WORKS</h2>
+          <p class="panel-sub-bn">Three fast, deterministic steps from raw Bengali text to an honest verdict</p>
+        </div>
+        <span class="micro-label muted">PIPELINE</span>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <span class="micro-label muted">STEP 01</span>
+          <h3 class="arch-title">Normalize &amp; Tokenize</h3>
+          <p class="arch-desc">Input undergoes Unicode NFC normalization and alternative Bengali danda mapping (<code>৷ → ।</code>), then passes through a pure-Rust cached 16k SentencePiece BPE tokenizer.</p>
+        </article>
+        <article class="faq-card">
+          <span class="micro-label muted">STEP 02</span>
+          <h3 class="arch-title">28 Stylometric Signals</h3>
+          <p class="arch-desc">Extracts length-debiased features including sentence-length variance (burstiness), lexical diversity, punctuation ratios, unigram/bigram entropy, and Bengali/Latin/digit script mix.</p>
+        </article>
+        <article class="faq-card">
+          <span class="micro-label muted">STEP 03</span>
+          <h3 class="arch-title">Hybrid INT8 Classification</h3>
+          <p class="arch-desc">Fuses transformer representations and scaled style features inside a single INT8 ONNX model, outputting AI probability with a clear 3-state verdict: <strong>Human</strong>, <strong>Uncertain / Mixed</strong>, or <strong>AI-Generated</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. KNOWN LIMITATIONS & TRANSPARENCY -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">02 / KNOWN LIMITATIONS &amp; TRANSPARENCY</h2>
+          <p class="panel-sub-bn">Honest engineering — no fake 99% claims</p>
+        </div>
+        <a href="/benchmarks" class="micro-dl-link">BENCHMARK LEADERBOARD →</a>
+      </div>
+      <div class="about-notes">
+        <p>
+          Confidence scores are most reliable on full-length Bengali prose (<strong>80–100+ words</strong>). On very short snippets (<code>&lt; 80 words</code>), mixed <strong>Banglish</strong>, or structured <strong>poetry</strong>, stylometric signals carry higher uncertainty — which is why Chinho shows a <strong>Low Reliability</strong> badge and uses a 3-state verdict (<code>&lt; 0.45</code> Human · <code>0.45–0.65</code> Uncertain / Mixed · <code>≥ 0.65</code> AI-Generated).
+        </p>
+        <p>
+          No AI detector is 100% accurate. Always treat detection scores as one signal alongside human judgment. View real in-domain (<code>n = 12,000</code>) and hard OOD (<code>n = 120</code>) metrics on the <a href="/benchmarks" class="about-inline-link">Benchmark Leaderboard</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. MEET THE DEVELOPER -->
+    <section class="panel dev-card" aria-labelledby="dev-heading">
+      <div class="dev-avatar" aria-hidden="true">AA</div>
+      <div class="dev-body">
+        <div class="dev-top">
+          <div>
+            <span class="micro-label muted">03 / MEET THE DEVELOPER</span>
+            <h2 id="dev-heading" class="dev-name">Al A Min <span class="dev-handle">(Alaminnna)</span></h2>
+            <p class="dev-role">AI Developer &amp; Full-Stack Web Developer · Dhaka, Bangladesh</p>
+          </div>
+          <a href="https://www.alaminnna.ami.bd/" target="_blank" rel="noopener" class="cta-btn cta-link">PORTFOLIO ↗</a>
+        </div>
+
+        <p class="dev-bio">
+          Independent builder and student from Dhaka, Bangladesh crafting AI-powered products, open-source developer tools, SaaS platforms, and modern web experiences that blend technical precision with creative design.
+        </p>
+
+        <div class="skill-chips" aria-label="Developer skills">
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">React</span>
+          <span class="skill-chip">Next.js</span>
+          <span class="skill-chip">Node.js</span>
+          <span class="skill-chip">Express.js</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Rust</span>
+          <span class="skill-chip">AI Integration</span>
+          <span class="skill-chip">MongoDB</span>
+          <span class="skill-chip">Firebase</span>
+          <span class="skill-chip">Vercel</span>
+          <span class="skill-chip">Figma</span>
+        </div>
+
+        <div class="dev-links">
+          <a href="https://github.com/alaminnna" target="_blank" rel="noopener" class="sample-pill cta-link">GITHUB ↗</a>
+          <a href="https://linkedin.com/in/alaminnna" target="_blank" rel="noopener" class="sample-pill cta-link">LINKEDIN ↗</a>
+          <a href="mailto:ikalamin0@gmail.com" class="sample-pill cta-link">EMAIL</a>
+          <a href="https://dev.to/alaminnna" target="_blank" rel="noopener" class="sample-pill cta-link">DEV.TO ↗</a>
+          <a href="https://alaminnna.hashnode.dev/" target="_blank" rel="noopener" class="sample-pill cta-link">HASHNODE ↗</a>
+          <a href="https://instagram.com/alaminnna" target="_blank" rel="noopener" class="sample-pill cta-link">INSTAGRAM ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>CHINHO (চিহ্ন) · BUILT BY AL A MIN · NO TEXT STORED</span>
+    <span class="footer-links">
+      <a href="/">HOME</a>
+      <span>/</span>
+      <a href="/detect">DETECTOR</a>
+      <span>/</span>
+      <a href="/benchmarks">BENCHMARKS</a>
+      <span>/</span>
+      <a href="/models">MODELS</a>
+      <span>/</span>
+      <a href="/about">ABOUT</a>
+    </span>
+  </footer>
+
+  <script src="./motion.js?v=3" defer></script>
+</body>
+</html>
