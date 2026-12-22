@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: chinho
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: CHINHO_ORT_THREADS
+        value: "1"
+      - key: CHINHO_MAX_CONCURRENCY
+        value: "2"
+      - key: CHINHO_RATE_LIMIT_MAX
+        value: "30"
+      - key: CHINHO_RATE_LIMIT_WINDOW_SECS
+        value: "60"
+      - key: RUST_LOG
+        value: "chinho=info"

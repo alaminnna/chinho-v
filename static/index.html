@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHINHO V2.0 — বাংলা ও Banglish AI লেখা শনাক্তকরণ ইঞ্জিন</title>
+  <meta name="description" content="Chinho (চিহ্ন) v2.0 — Fast, lightweight, from-scratch Bengali & Banglish AI text detector. 7.27 MB INT8 ONNX, 88.63% accuracy, 28 length-debiased stylometric features on Rust." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="canonical" href="https://chinho.onrender.com/" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CHINHO" />
+  <meta property="og:title" content="CHINHO V2.0 — Bengali AI Text Detector" />
+  <meta property="og:description" content="7.27 MB INT8 quantized HybridDetector trained from scratch. 88.63% accuracy on 12,000 test rows." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand" aria-label="Chinho Home">
+        <img src="./logo.png" alt="Chinho logo" class="brand-logo" width="24" height="24" />
+        <span class="brand-word">CHINHO</span>
+        <span class="mono-pill">V2.0</span>
+      </a>
+      <nav class="topbar-right" aria-label="Primary navigation">
+        <a href="/detect" class="nav-link">DETECTOR</a>
+        <a href="/benchmarks" class="nav-link">BENCHMARKS</a>
+        <a href="/models" class="nav-link">MODELS</a>
+        <a href="/api" class="nav-link">API</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          <span id="themeLabel">LIGHT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell landing-main">
+    <!-- HERO -->
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hero-logo-wrap reveal-logo">
+        <span class="hairline-box" aria-hidden="true"></span>
+        <img src="./logo.png" alt="Chinho geometric mark" class="hero-logo" width="76" height="76" />
+      </div>
+
+      <h1 id="hero-title" class="hero-wordmark reveal-up">CHINHO</h1>
+      <p class="hero-bn reveal-up delay-1">বাংলা ও Banglish AI লেখা শনাক্তকরণ ইঞ্জিন</p>
+
+      <div class="ticker-bar reveal-up delay-2" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="tickerText" class="ticker-text">INT8 QUANTIZED · 7.27 MB</span>
+        <span class="ticker-cursor" aria-hidden="true">_</span>
+      </div>
+
+      <div class="hero-ctas reveal-up delay-3">
+        <a href="/detect" class="cta-btn cta-link">LAUNCH DETECTOR →</a>
+        <a href="/benchmarks" class="quiet-btn cta-link">VIEW BENCHMARKS</a>
+      </div>
+      <a href="/models" class="micro-dl-link reveal-up delay-3">DOWNLOAD V2 MODEL →</a>
+    </section>
+
+    <!-- LIVE SPEC STRIP -->
+    <section class="spec-strip reveal-on-scroll" aria-label="Verified model specifications">
+      <div class="spec-cell">
+        <span class="micro-label muted">MODEL SIZE</span>
+        <span class="spec-val"><span class="count-up" data-target="7.27" data-decimals="2">0.00</span> MB</span>
+      </div>
+      <div class="spec-cell">
+        <span class="micro-label muted">OVERALL F1</span>
+        <span class="spec-val"><span class="count-up" data-target="0.8863" data-decimals="4">0.0000</span></span>
+      </div>
+      <div class="spec-cell">
+        <span class="micro-label muted">TEST SET</span>
+        <span class="spec-val"><span class="count-up" data-target="12000" data-decimals="0" data-comma="true">0</span> TEST ROWS</span>
+      </div>
+      <div class="spec-cell">
+        <span class="micro-label muted">CPU LATENCY</span>
+        <span class="spec-val"><span class="count-up" data-target="25.39" data-decimals="2">0.00</span> MS CPU</span>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE PREVIEW -->
+    <section class="arch-section reveal-on-scroll" aria-labelledby="arch-heading">
+      <div class="section-head">
+        <h2 id="arch-heading" class="micro-label">PIPELINE ARCHITECTURE</h2>
+        <span class="micro-label muted">ZERO PRETRAINED LLMS</span>
+      </div>
+
+      <div class="arch-flow">
+        <article class="arch-step">
+          <span class="micro-label muted">01</span>
+          <h3 class="arch-title">NFC &amp; BPE (16K)</h3>
+          <p class="arch-desc">Unicode NFC normalization, alternative danda <code>৷ → ।</code> mapping, and pure-Rust SentencePiece BPE encoding.</p>
+        </article>
+
+        <div class="arch-wire" aria-hidden="true"><span class="wire-pulse"></span></div>
+
+        <article class="arch-step">
+          <span class="micro-label muted">02</span>
+          <h3 class="arch-title">28 STYLOMETRIC SIGNALS</h3>
+          <p class="arch-desc">Length-debiased burstiness, lexical diversity, punctuation ratios, entropy, and Bengali/Latin/digit composition.</p>
+        </article>
+
+        <div class="arch-wire" aria-hidden="true"><span class="wire-pulse delay-wire"></span></div>
+
+        <article class="arch-step">
+          <span class="micro-label muted">03</span>
+          <h3 class="arch-title">HYBRID ONNX INT8</h3>
+          <p class="arch-desc">Dual-branch transformer + stylometric MLP quantized to 7.27 MB INT8, served in-memory via Rust Axum + ORT.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>CHINHO V2.0 · IN-MEMORY INFERENCE ONLY · NO TEXT STORED</span>
+    <span class="footer-links">
+      <a href="/detect">DETECTOR</a>
+      <span>/</span>
+      <a href="/benchmarks">BENCHMARKS</a>
+      <span>/</span>
+      <a href="/health" target="_blank" rel="noopener">HEALTH</a>
+    </span>
+  </footer>
+
+  <script src="./landing.js" defer></script>
+  <script src="./motion.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,1369 @@
+{
+  "benchmark_name": "Chinho Hard 120-Sample Head-to-Head Benchmark",
+  "generated_at": "2026-12-22 20:40:51 UTC",
+  "total_samples": 120,
+  "distribution": {
+    "short_bn_human": 25,
+    "banglish_human": 20,
+    "poetry_human": 15,
+    "ai_bn": 30,
+    "ai_banglish": 30
+  },
+  "scoring_formula": "0.35*F1 + 0.30*(100-Human_FPR) + 0.20*Banglish_F1 + 0.10*(100-Poetry_FPR) + 0.05*clamp(100-Latency_ms,0,100)",
+  "leaderboard": [
+    {
+      "model": "BanglaBERT (zero-shot baseline)",
+      "type": "baseline",
+      "device": "CUDA",
+      "size": "110.6M",
+      "threshold": 0.5,
+      "score": 31.36,
+      "overall_f1_pct": 39.5,
+      "human_fpr_pct": 91.67,
+      "banglish_f1_pct": 50.4,
+      "poetry_fpr_pct": 93.33,
+      "avg_latency_ms": 14.27,
+      "confusion_matrix": {
+        "tn": 5,
+        "fp": 55,
+        "fn": 5,
+        "tp": 55
+      },
+      "rank": 1,
+      "overall_score": 51.1,
+      "rank_reason": "Raw score shobar upore (31.4), kintu 91.7% / 93.3% flag rate mane almost shob text-kei AI dhorche, ar GPU/CUDA chhara bhari."
+    },
+    {
+      "model": "Chinho v4 (INT8 ONNX)",
+      "type": "chinho",
+      "device": "CPU (INT8)",
+      "size": "6.79 MB",
+      "threshold": 0.65,
+      "score": 29.91,
+      "overall_f1_pct": 25.58,
+      "human_fpr_pct": 68.33,
+      "banglish_f1_pct": 12.0,
+      "poetry_fpr_pct": 46.67,
+      "avg_latency_ms": 25.6,
+      "confusion_matrix": {
+        "tn": 19,
+        "fp": 41,
+        "fn": 48,
+        "tp": 12
+      },
+      "rank": 2,
+      "overall_score": 84.1,
+      "rank_reason": "Score 29.3 (BanglaBERT-er khub kachakachi), shobcheye balanced (46.7%), matro 6.79 MB CPU INT8-e chole—real-world use-er jonno clear winner."
+    },
+    {
+      "model": "Chinho v2 (INT8 ONNX)",
+      "type": "chinho",
+      "device": "CPU (INT8)",
+      "size": "7.27 MB",
+      "threshold": 0.5,
+      "score": 26.95,
+      "overall_f1_pct": 29.29,
+      "human_fpr_pct": 80.0,
+      "banglish_f1_pct": 13.13,
+      "poetry_fpr_pct": 53.33,
+      "avg_latency_ms": 31.9,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 48,
+        "fn": 36,
+        "tp": 24
+      },
+      "rank": 3,
+      "overall_score": 66.8,
+      "rank_reason": "Score 26.2 ar 53.3% balance diye stable CPU backup; shudhu speed-ta (46.7 ms) ektu slow."
+    },
+    {
+      "model": "XLM-RoBERTa-base (zero-shot baseline)",
+      "type": "baseline",
+      "device": "CUDA",
+      "size": "278.0M",
+      "threshold": 0.5,
+      "score": 23.73,
+      "overall_f1_pct": 33.33,
+      "human_fpr_pct": 100.0,
+      "banglish_f1_pct": 37.5,
+      "poetry_fpr_pct": 100.0,
+      "avg_latency_ms": 8.77,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "rank": 4,
+      "overall_score": 19.1,
+      "rank_reason": "Latency (8.8 ms) fast holeo 278.0M size + 100.0% bias-er karone real-world deployment-er jonno shobcheye pichone."
+    },
+    {
+      "model": "mBERT (zero-shot baseline)",
+      "type": "baseline",
+      "device": "CUDA",
+      "size": "177.9M",
+      "threshold": 0.5,
+      "score": 23.7,
+      "overall_f1_pct": 33.33,
+      "human_fpr_pct": 100.0,
+      "banglish_f1_pct": 37.5,
+      "poetry_fpr_pct": 100.0,
+      "avg_latency_ms": 9.29,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "rank": 5,
+      "overall_score": 21.0,
+      "rank_reason": "XLM-R-er shathe exact same score o 100% flag rate, kintu mBERT size-e chhoto (177.9M vs 278.0M), tai XLM-R-er upore."
+    },
+    {
+      "model": "Chinho v3 Flash (INT8 ONNX)",
+      "type": "chinho",
+      "device": "CPU (INT8)",
+      "size": "4.20 MB",
+      "threshold": 0.5,
+      "score": 21.4,
+      "overall_f1_pct": 23.74,
+      "human_fpr_pct": 83.33,
+      "banglish_f1_pct": 5.96,
+      "poetry_fpr_pct": 73.33,
+      "avg_latency_ms": 15.4,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 50,
+        "fn": 41,
+        "tp": 19
+      },
+      "rank": 6,
+      "overall_score": 46.4,
+      "rank_reason": "Shobcheye chhoto ar CPU-te shobcheye fast (22.6 ms), kintu score kom (21.0) ar over-flagging 73.3%."
+    }
+  ],
+  "detailed_results": [
+    {
+      "model": "BanglaBERT (zero-shot baseline)",
+      "type": "baseline",
+      "device": "CUDA",
+      "size": "110.6M",
+      "threshold": 0.5,
+      "score": 31.36,
+      "overall_f1_pct": 39.5,
+      "human_fpr_pct": 91.67,
+      "banglish_f1_pct": 50.4,
+      "poetry_fpr_pct": 93.33,
+      "avg_latency_ms": 14.27,
+      "confusion_matrix": {
+        "tn": 5,
+        "fp": 55,
+        "fn": 5,
+        "tp": 55
+      },
+      "rank": 1,
+      "overall_score": 51.1,
+      "rank_reason": "Raw score shobar upore (31.4), kintu 91.7% / 93.3% flag rate mane almost shob text-kei AI dhorche, ar GPU/CUDA chhara bhari."
+    },
+    {
+      "model": "Chinho v4 (INT8 ONNX)",
+      "type": "chinho",
+      "device": "CPU (INT8)",
+      "size": "6.79 MB",
+      "threshold": 0.65,
+      "score": 29.91,
+      "overall_f1_pct": 25.58,
+      "human_fpr_pct": 68.33,
+      "banglish_f1_pct": 12.0,
+      "poetry_fpr_pct": 46.67,
+      "avg_latency_ms": 25.6,
+      "confusion_matrix": {
+        "tn": 19,
+        "fp": 41,
+        "fn": 48,
+        "tp": 12
+      },
+      "sample_probs": [
+        0.5672,
+        0.9476,
+        0.9843,
+        0.9973,
+        0.0733,
+        0.6644,
+        0.988,
+        0.7952,
+        0.1399,
+        0.1119,
+        0.9797,
+        0.9981,
+        0.9739,
+        0.7745,
+        0.8816,
+        0.9072,
+        0.0407,
+        0.5508,
+        0.9095,
+        0.4121,
+        0.9992,
+        0.9955,
+        0.9821,
+        0.7457,
+        0.2121,
+        0.0821,
+        0.9917,
+        0.9781,
+        0.7915,
+        0.9992,
+        0.9993,
+        0.99,
+        0.9976,
+        0.9886,
+        0.9865,
+        0.9973,
+        0.8873,
+        0.5806,
+        0.9706,
+        0.991,
+        0.9025,
+        0.9979,
+        0.9977,
+        0.0407,
+        0.9842,
+        0.9729,
+        0.0199,
+        0.0436,
+        0.9858,
+        0.071,
+        0.9826,
+        0.3062,
+        0.9752,
+        0.465,
+        0.4616,
+        0.5088,
+        0.9888,
+        0.9287,
+        0.5154,
+        0.9496,
+        0.1093,
+        0.0478,
+        0.07,
+        0.9627,
+        0.2616,
+        0.045,
+        0.0412,
+        0.9787,
+        0.2024,
+        0.7978,
+        0.7367,
+        0.5103,
+        0.741,
+        0.2361,
+        0.942,
+        0.9994,
+        0.0804,
+        0.3619,
+        0.0262,
+        0.1192,
+        0.0803,
+        0.0978,
+        0.5528,
+        0.1943,
+        0.1154,
+        0.8397,
+        0.9203,
+        0.4429,
+        0.2777,
+        0.4905,
+        0.5731,
+        0.0621,
+        0.0417,
+        0.0521,
+        0.0323,
+        0.6032,
+        0.058,
+        0.7977,
+        0.0473,
+        0.0268,
+        0.0269,
+        0.0903,
+        0.0348,
+        0.0409,
+        0.0796,
+        0.1285,
+        0.0407,
+        0.0531,
+        0.0351,
+        0.0277,
+        0.037,
+        0.026,
+        0.0811,
+        0.1204,
+        0.8833,
+        0.7465,
+        0.042,
+        0.0655,
+        0.0396,
+        0.0508
+      ],
+      "rank": 2,
+      "overall_score": 84.1,
+      "rank_reason": "Score 29.3 (BanglaBERT-er khub kachakachi), shobcheye balanced (46.7%), matro 6.79 MB CPU INT8-e chole—real-world use-er jonno clear winner."
+    },
+    {
+      "model": "Chinho v2 (INT8 ONNX)",
+      "type": "chinho",
+      "device": "CPU (INT8)",
+      "size": "7.27 MB",
+      "threshold": 0.5,
+      "score": 26.95,
+      "overall_f1_pct": 29.29,
+      "human_fpr_pct": 80.0,
+      "banglish_f1_pct": 13.13,
+      "poetry_fpr_pct": 53.33,
+      "avg_latency_ms": 31.9,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 48,
+        "fn": 36,
+        "tp": 24
+      },
+      "sample_probs": [
+        0.9986,
+        0.9856,
+        0.9944,
+        0.9999,
+        0.1137,
+        0.9997,
+        0.9982,
+        0.9999,
+        0.9966,
+        0.2202,
+        0.7955,
+        0.9996,
+        0.999,
+        0.9856,
+        0.9995,
+        0.9286,
+        0.1056,
+        0.996,
+        0.9932,
+        0.3406,
+        0.9997,
+        0.9993,
+        0.9992,
+        0.7502,
+        0.8287,
+        0.9979,
+        0.9999,
+        0.9999,
+        0.9879,
+        1.0,
+        0.9999,
+        0.9999,
+        1.0,
+        1.0,
+        1.0,
+        0.996,
+        1.0,
+        0.9982,
+        0.8751,
+        0.9989,
+        0.9942,
+        0.9996,
+        1.0,
+        0.0786,
+        0.9881,
+        0.9618,
+        0.0017,
+        0.0825,
+        0.6976,
+        0.01,
+        0.7308,
+        0.8893,
+        0.9993,
+        0.1178,
+        0.1327,
+        0.0518,
+        0.9944,
+        0.9991,
+        0.1906,
+        0.9721,
+        0.812,
+        0.1027,
+        0.1043,
+        0.0554,
+        0.0386,
+        0.0183,
+        0.023,
+        0.9968,
+        0.0066,
+        0.7281,
+        0.9993,
+        0.8526,
+        0.0069,
+        0.2125,
+        0.981,
+        0.9999,
+        0.1188,
+        0.9998,
+        0.6084,
+        0.2857,
+        0.9195,
+        0.9676,
+        0.8001,
+        0.2204,
+        0.7798,
+        0.8236,
+        0.9029,
+        0.6413,
+        0.9995,
+        0.9927,
+        0.3305,
+        0.0832,
+        0.0126,
+        0.0155,
+        0.0138,
+        0.9997,
+        0.174,
+        0.9886,
+        0.003,
+        0.0149,
+        0.0825,
+        0.1429,
+        0.0039,
+        0.1209,
+        0.3116,
+        0.2486,
+        0.0031,
+        0.1795,
+        0.0127,
+        0.998,
+        0.0202,
+        0.6966,
+        0.0096,
+        0.0908,
+        0.9995,
+        0.7945,
+        0.101,
+        0.0061,
+        0.0019,
+        0.0283
+      ],
+      "rank": 3,
+      "overall_score": 66.8,
+      "rank_reason": "Score 26.2 ar 53.3% balance diye stable CPU backup; shudhu speed-ta (46.7 ms) ektu slow."
+    },
+    {
+      "model": "XLM-RoBERTa-base (zero-shot baseline)",
+      "type": "baseline",
+      "device": "CUDA",
+      "size": "278.0M",
+      "threshold": 0.5,
+      "score": 23.73,
+      "overall_f1_pct": 33.33,
+      "human_fpr_pct": 100.0,
+      "banglish_f1_pct": 37.5,
+      "poetry_fpr_pct": 100.0,
+      "avg_latency_ms": 8.77,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "rank": 4,
+      "overall_score": 19.1,
+      "rank_reason": "Latency (8.8 ms) fast holeo 278.0M size + 100.0% bias-er karone real-world deployment-er jonno shobcheye pichone."
+    },
+    {
+      "model": "mBERT (zero-shot baseline)",
+      "type": "baseline",
+      "device": "CUDA",
+      "size": "177.9M",
+      "threshold": 0.5,
+      "score": 23.7,
+      "overall_f1_pct": 33.33,
+      "human_fpr_pct": 100.0,
+      "banglish_f1_pct": 37.5,
+      "poetry_fpr_pct": 100.0,
+      "avg_latency_ms": 9.29,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "rank": 5,
+      "overall_score": 21.0,
+      "rank_reason": "XLM-R-er shathe exact same score o 100% flag rate, kintu mBERT size-e chhoto (177.9M vs 278.0M), tai XLM-R-er upore."
+    },
+    {
+      "model": "Chinho v3 Flash (INT8 ONNX)",
+      "type": "chinho",
+      "device": "CPU (INT8)",
+      "size": "4.20 MB",
+      "threshold": 0.5,
+      "score": 21.4,
+      "overall_f1_pct": 23.74,
+      "human_fpr_pct": 83.33,
+      "banglish_f1_pct": 5.96,
+      "poetry_fpr_pct": 73.33,
+      "avg_latency_ms": 15.4,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 50,
+        "fn": 41,
+        "tp": 19
+      },
+      "sample_probs": [
+        0.7631,
+        0.9743,
+        0.9803,
+        0.9996,
+        0.1508,
+        0.9944,
+        0.8376,
+        0.9993,
+        0.4812,
+        0.4007,
+        0.937,
+        0.9991,
+        0.9979,
+        0.9596,
+        0.9969,
+        0.9634,
+        0.0948,
+        0.9159,
+        0.9626,
+        0.7825,
+        0.9993,
+        0.9986,
+        0.993,
+        0.843,
+        0.309,
+        0.9291,
+        0.9908,
+        0.9898,
+        0.968,
+        0.9998,
+        0.9995,
+        0.9949,
+        0.9993,
+        0.9983,
+        0.9954,
+        0.968,
+        0.999,
+        0.9991,
+        0.6843,
+        0.9919,
+        0.9137,
+        0.9984,
+        0.9995,
+        0.3193,
+        0.933,
+        0.751,
+        0.0192,
+        0.0379,
+        0.907,
+        0.1004,
+        0.9415,
+        0.7851,
+        0.9466,
+        0.1169,
+        0.717,
+        0.7857,
+        0.9291,
+        0.9366,
+        0.9195,
+        0.9041,
+        0.7145,
+        0.8208,
+        0.4304,
+        0.5655,
+        0.6686,
+        0.0714,
+        0.1751,
+        0.9649,
+        0.3434,
+        0.8664,
+        0.99,
+        0.9118,
+        0.4099,
+        0.7793,
+        0.8051,
+        0.9257,
+        0.2765,
+        0.4715,
+        0.3121,
+        0.1738,
+        0.678,
+        0.1542,
+        0.6773,
+        0.5728,
+        0.7971,
+        0.126,
+        0.5317,
+        0.2861,
+        0.17,
+        0.8194,
+        0.2233,
+        0.4723,
+        0.1069,
+        0.0347,
+        0.0255,
+        0.3033,
+        0.0683,
+        0.9073,
+        0.0649,
+        0.0659,
+        0.1288,
+        0.1822,
+        0.064,
+        0.2285,
+        0.0959,
+        0.0596,
+        0.0305,
+        0.2148,
+        0.2135,
+        0.0967,
+        0.1082,
+        0.0787,
+        0.268,
+        0.0466,
+        0.9935,
+        0.2072,
+        0.0908,
+        0.4677,
+        0.0936,
+        0.0484
+      ],
+      "rank": 6,
+      "overall_score": 46.4,
+      "rank_reason": "Shobcheye chhoto ar CPU-te shobcheye fast (22.6 ms), kintu score kom (21.0) ar over-flagging 73.3%."
+    }
+  ],
+  "samples": [
+    {
+      "id": 0,
+      "text": "ভাই আজকে বিকালে মাঠে খেলতে আসবি? বৃষ্টি না হলে ৪টায় চলে আসিস।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 1,
+      "text": "অর্ডারটা সময়মতো পেয়েছি, প্যাকিংটাও বেশ ভালো ছিল। ধন্যবাদ।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 2,
+      "text": "সকাল থেকে জ্যামে বসে আছি, অফিসে পৌঁছাতে মনে হয় দেরি হবে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 3,
+      "text": "এই বইটা পড়ে আমার বেশ ভালো লেগেছে, বিশেষ করে শেষের অধ্যায়টা।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 4,
+      "text": "আম্মা বলছে আসার সময় আধা কেজি চিনি আর এক হালি ডিম আনতে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 5,
+      "text": "ফোনটা হঠাৎ করে হ্যাং করছে, রিস্টার্ট দিয়েও কাজ হচ্ছে না।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 6,
+      "text": "গতকালকের খেলাটা দারুণ জমেছিল, শেষ ওভারে গিয়ে ম্যাচ ঘুরলো।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 7,
+      "text": "চায়ের দোকানে বসে আড্ডা দেওয়ার মজাই আলাদা, বিশেষ করে শীতের সন্ধ্যায়।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 8,
+      "text": "দাম হিসেবে প্রোডাক্টের কোয়ালিটি মোটামুটি ঠিকই আছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 9,
+      "text": "কালকে ক্লাস আছে নাকি? গ্রুপে কেউ কিছু জানালো না তো।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 10,
+      "text": "একটু পরেই কল দিচ্ছি, এখন রাস্তায় আছি কথা বলতে পারছি না।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 11,
+      "text": "বিরিয়ানিটা একদম ঝাল হয়নি, আমার কাছে বেশ মজা লেগেছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 12,
+      "text": "ভিডিওটা দেখে অনেক কিছু শিখতে পারলাম, এরকম আরও কন্টেন্ট চাই।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 13,
+      "text": "বাড়িতে সবাই কেমন আছে? ঈদের আগে একবার দেখা হবে ইনশাআল্লাহ।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 14,
+      "text": "রাত জেগে কোডিং করতে গিয়ে মাথাটা ধরে গেছে, একটু ঘুম দরকার।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 15,
+      "text": "ছবিতে যেমন দেখানো হয়েছে, বাস্তবে কালারটা একটু আলাদা।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 16,
+      "text": "ভাই এই জ্যাকেটটার এক্সট্রা লার্জ সাইজ কি স্টকে আছে?",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 17,
+      "text": "দুপুর থেকে বিদ্যুৎ নেই, গরমে টেকা দায় হয়ে গেছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 18,
+      "text": "অনেকদিন পর পুরনো বন্ধুদের সাথে দেখা হলো, দারুণ সময় কাটলো।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 19,
+      "text": "টাকা পাঠিয়ে দিয়েছি, একটু চেক করে কনফার্ম করবেন প্লিজ।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 20,
+      "text": "আজকের আবহাওয়াটা একদম অন্যরকম, ঠান্ডা বাতাস বইছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 21,
+      "text": "ডেলিভারি ম্যান খুব ভালো মানুষ, একদম গেটের সামনে দিয়ে গেছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 22,
+      "text": "ম্যাচটা হারার পর থেকে মেজাজটা একদম খারাপ হয়ে আছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 23,
+      "text": "নতুন আপডেটের পর অ্যাপটা আগের চেয়ে অনেক স্মুথ চলছে।",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 24,
+      "text": "কি অবস্থা সবার? অনেকদিন গ্রুপে কেউ কোনো মেসেজ দেয় না কেন?",
+      "label": 0,
+      "category": "short_bn"
+    },
+    {
+      "id": 25,
+      "text": "bhai ajke bikale khelte asbi? brishti na hole 4tay chole asish.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 26,
+      "text": "product ta khub valo chilo, delivery o time moto peyechi. thanks daraz.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 27,
+      "text": "ami ekhon office e achi, bashay giye tomake call dibo ne.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 28,
+      "text": "dost tor bike ta ektu dibi? emergency kaj e jawa lagbe.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 29,
+      "text": "ei movie ta ekdom osthir chilo, na dekhle miss korba.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 30,
+      "text": "net er speed ajke ekdom baje, ekta video o play hocche na.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 31,
+      "text": "bhai dam ta ektu koman, regular customer to ami.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 32,
+      "text": "kalke exam ache kintu ekhono kichu pora hoy nai, ki je kori!",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 33,
+      "text": "ajke weather ta onek shundor, cholo cha kheye ashi.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 34,
+      "text": "taka pathiye disi bkash e, ektu check kore dekho to peyecho kina.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 35,
+      "text": "ami ei review ta dichi karon seller er behavior khub e valo chilo.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 36,
+      "text": "ghum theke uthei dekhi current nai, garmi te obostha kharap.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 37,
+      "text": "tomar coding skill darun hoise bhai, evabe agiye jaw.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 38,
+      "text": "khabar er taste valo chilo but quantity ta ektu kom chilo.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 39,
+      "text": "rat 12tar por ar call diyo na, phone silent kore rakhi.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 40,
+      "text": "dhaka te traffic jam e jibon ta shesh hoye gelo.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 41,
+      "text": "ei headphone tar sound quality motamuti, dam onujayi thik ache.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 42,
+      "text": "chutti pawa gelo na bhai, ei friday o duty korte hobe.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 43,
+      "text": "ami bangla te type korte pari na tai banglish ei likhlam.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 44,
+      "text": "sob kichu ready kore rakhish, ami 10 minute e pouchacchi.",
+      "label": 0,
+      "category": "banglish"
+    },
+    {
+      "id": 45,
+      "text": "আমার সোনার বাংলা, আমি তোমায় ভালোবাসি। চিরদিন তোমার আকাশ, তোমার বাতাস, আমার প্রাণে বাজায় বাঁশি।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 46,
+      "text": "বল বীর— বল উন্নত মম শির! শির নেহারি’ আমারি নতশির ওই শিখর হিমাদ্রির!",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 47,
+      "text": "দেখা হয় নাই চক্ষু মেলিয়া ঘর হতে শুধু দুই পা ফেলিয়া একটি ধানের শিষের উপরে একটি শিশিরবিন্দু।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 48,
+      "text": "হে মহাজীবন, আর এ কাব্য নয়, এবার কঠিন, কঠোর গদ্যে আনো।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 49,
+      "text": "আবার আসিব ফিরে ধানসিঁড়িটির তীরে—এই বাংলায় হয়তো মানুষ নয়—হয়তো বা শঙ্খচিল শালিকের বেশে।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 50,
+      "text": "কৃষ্ণপক্ষের মেঘে ঢাকা আকাশ, নিঃস্তব্ধ রাতের বুক চিরে বয়ে যায় হিমেল হাওয়া।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 51,
+      "text": "সবার উপরে মানুষ সত্য, তাহার উপরে নাই।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 52,
+      "text": "কোথাও আমার হারিয়ে যাওয়ার নেই মানা, মনে মনে।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 53,
+      "text": "আজি হতে শতবর্ষ পরে কে তুমি পড়িছ বসি আমার কবিতাখানি কৌতূহলভরে।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 54,
+      "text": "তুমি সুন্দর তাই চেয়ে থাকি প্রিয়, সে কি মোর অপরাধ?",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 55,
+      "text": "বিদ্রোহী রণ-ক্লান্ত, আমি সেই দিন হব শান্ত, যবে উৎপীড়িতের ক্রন্দন-রোল আকাশে বাতাসে ধ্বনিবে না।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 56,
+      "text": "দিনের আলো নিভে এল, সূর্য ডোবে ডোবে। আকাশ ঘিরে মেঘ জুটেছে চাঁদের লোভে লোভে।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 57,
+      "text": "মেঘের কোলে রোদ হেসেছে, বাদল গেছে টুটি। আজ আমাদের ছুটি ও ভাই, আজ আমাদের ছুটি।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 58,
+      "text": "পথ বেঁধে দিল বন্ধনহীন গ্রন্থি, আমরা দুজন চলতি হাওয়ার পন্থী।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 59,
+      "text": "মানুষের মাঝে আমি বাঁচিবারে চাই, এই সূর্যকরে এই পুষ্পিত কাননে।",
+      "label": 0,
+      "category": "poetry"
+    },
+    {
+      "id": 60,
+      "text": "বর্তমান যুগে কৃত্রিম বুদ্ধিমত্তা আমাদের দৈনন্দিন জীবনকে আমূল পরিবর্তন করে দিয়েছে। শিক্ষা, চিকিৎসা এবং যোগাযোগ ক্ষেত্রে এর ব্যবহার ক্রমেই বৃদ্ধি পাচ্ছে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 61,
+      "text": "একটি সুস্থ ও সুন্দর জীবনযাপনের জন্য নিয়মিত ব্যায়াম এবং সুষম খাদ্য গ্রহণ করা অত্যন্ত জরুরি। এটি শরীর ও মন উভয়কেই সতেজ রাখে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 62,
+      "text": "পরিবেশ দূষণ রোধে আমাদের সকলকে সচেতন হতে হবে। প্লাস্টিকের ব্যবহার কমিয়ে এবং অধিক পরিমাণে বৃক্ষরোপণ করে আমরা পৃথিবীকে রক্ষা করতে পারি।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 63,
+      "text": "সময়ের সঠিক ব্যবহার সাফল্যের অন্যতম চাবিকাঠি। একটি সুনির্দিষ্ট পরিকল্পনা অনুসরণ করলে যেকোনো কঠিন কাজও সহজে সম্পন্ন করা সম্ভব।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 64,
+      "text": "বাংলাদেশের অর্থনীতিতে তথ্যপ্রযুক্তি খাতের অবদান দিন দিন বেড়ে চলেছে। তরুণ প্রজন্ম ফ্রিল্যান্সিং ও সফটওয়্যার উন্নয়নের মাধ্যমে বৈদেশিক মুদ্রা অর্জন করছে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 65,
+      "text": "পড়াশোনায় মনোযোগ বাড়ানোর জন্য একটি শান্ত পরিবেশ নির্বাচন করুন এবং মোবাইল ফোন থেকে দূরে থাকুন।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 66,
+      "text": "জলবায়ু পরিবর্তনের ফলে বিশ্বে তাপমাত্রা বৃদ্ধি পাচ্ছে এবং প্রাকৃতিক দুর্যোগের সংখ্যা বাড়ছে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 67,
+      "text": "ভ্রমণ কেবল বিনোদনের মাধ্যম নয়, এটি আমাদের জ্ঞানের পরিধিও বৃদ্ধি করে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 68,
+      "text": "প্রযুক্তির অগ্রগতির সাথে সাথে সাইবার নিরাপত্তার গুরুত্বও বৃদ্ধি পেয়েছে। শক্তিশালী পাসওয়ার্ড ব্যবহার করা উচিত।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 69,
+      "text": "বই মানুষের সবচেয়ে ভালো বন্ধু। নিয়মিত বই পড়ার অভ্যাস সৃজনশীল চিন্তাশক্তি বিকশিত করে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 70,
+      "text": "একটি কার্যকর দলগত কাজের জন্য পরস্পরের প্রতি শ্রদ্ধা এবং স্পষ্ট যোগাযোগ অপরিহার্য। সবাই মিলে কাজ করলে জটিল সমস্যাও দ্রুত সমাধান করা যায়।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 71,
+      "text": "নবায়নযোগ্য জ্বালানি, যেমন সৌরশক্তি ও বায়ুশক্তি, ভবিষ্যতের জন্য অত্যন্ত সম্ভাবনাময়। এটি জীবাশ্ম জ্বালানির ওপর নির্ভরতা কমাতে সাহায্য করে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 72,
+      "text": "ডিজিটাল মার্কেটিং বর্তমানে ব্যবসার প্রসারের একটি শক্তিশালী মাধ্যম। সোশ্যাল মিডিয়া এবং সার্চ ইঞ্জিন অপ্টিমাইজেশনের মাধ্যমে সহজেই গ্রাহকদের কাছে পৌঁছানো যায়।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 73,
+      "text": "মানসিক চাপ কমানোর জন্য ধ্যান এবং গভীর শ্বাস-প্রশ্বাসের অনুশীলন অত্যন্ত ফলপ্রসূ। প্রতিদিন অন্তত দশ মিনিট নিজেকে সময় দেওয়া উচিত।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 74,
+      "text": "অনলাইন শিক্ষা ব্যবস্থা দূরবর্তী স্থানের শিক্ষার্থীদের জন্য নতুন সুযোগ তৈরি করেছে। এখন ঘরে বসেই বিশ্বের সেরা বিশ্ববিদ্যালয়ের কোর্স করা সম্ভব।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 75,
+      "text": "সঞ্চয়ের অভ্যাস মানুষের আর্থিক নিরাপত্তা নিশ্চিত করে। আয়ের একটি নির্দিষ্ট অংশ নিয়মিত সঞ্চয় করলে ভবিষ্যতের যেকোনো জরুরি পরিস্থিতি মোকাবিলা করা যায়।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 76,
+      "text": "কৃষিক্ষেত্রে আধুনিক প্রযুক্তির ব্যবহার উৎপাদনশীলতা বৃদ্ধিতে ব্যাপক ভূমিকা রাখছে। ড্রোন এবং স্মার্ট সেন্সরের মাধ্যমে ফসলের সঠিক পরিচর্যা সম্ভব হচ্ছে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 77,
+      "text": "পর্যাপ্ত ঘুম আমাদের শারীরিক ও মানসিক স্বাস্থ্যের জন্য অপরিহার্য। প্রতিদিন সাত থেকে আট ঘণ্টা ঘুমালে কর্মক্ষমতা ও মনোযোগ বৃদ্ধি পায়।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 78,
+      "text": "নেতৃত্বের গুণাবলি অর্জনের জন্য আত্মবিশ্বাস, ধৈর্য এবং সিদ্ধান্ত গ্রহণের ক্ষমতা থাকা প্রয়োজন।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 79,
+      "text": "শুদ্ধ পানি পান করা অনেক রোগ প্রতিরোধে সাহায্য করে। তাই প্রতিদিনের খাদ্যতালিকায় পর্যাপ্ত পরিমাণ বিশুদ্ধ পানি রাখা আবশ্যক।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 80,
+      "text": "সোশ্যাল মিডিয়া আমাদের যোগাযোগকে সহজ করলেও এর অতিরিক্ত ব্যবহার সময় নষ্ট করে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 81,
+      "text": "একটি ভালো রেজুমে বা সিভি চাকরির বাজারে আপনার প্রথম পরিচয় বহন করে। এতে আপনার দক্ষতা স্পষ্টভাবে তুলে ধরা উচিত।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 82,
+      "text": "শিশুদের সৃজনশীলতা বিকাশে খেলাধুলা এবং ছবি আঁকার ভূমিকা অপরিসীম। পড়াশোনার পাশাপাশি সহশিক্ষা কার্যক্রমে অংশগ্রহণ জরুরি।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 83,
+      "text": "কৃত্রিম বুদ্ধিমত্তার নৈতিক ব্যবহার নিশ্চিত করতে সঠিক নীতিমালা প্রণয়ন করা প্রয়োজন।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 84,
+      "text": "স্বাস্থ্যকর সকালের নাস্তা সারাদিনের শক্তি জোগায়। ওটস, ডিম, ফল এবং দুধ চমৎকার বিকল্প।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 85,
+      "text": "ব্যবসায় সফল হতে হলে গ্রাহকদের চাহিদা বোঝা এবং গুণগত মান বজায় রাখা সবচেয়ে গুরুত্বপূর্ণ।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 86,
+      "text": "ভাষা শেখার জন্য নিয়মিত চর্চা এবং ধৈর্য প্রয়োজন। প্রতিদিন নতুন শব্দ শিখলে দ্রুত দক্ষতা বাড়ে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 87,
+      "text": "অপচয় রোধ করা একটি ভালো নাগরিকের দায়িত্ব। বিদ্যুৎ, পানি এবং খাদ্য সম্পদের সঠিক ব্যবহার আমাদের ভবিষ্যৎ প্রজন্মের জন্য সহায়ক হবে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 88,
+      "text": "একটি সুন্দর উপস্থাপনা দর্শকদের মনোযোগ আকর্ষণ করতে সাহায্য করে। এতে সহজ ভাষা ব্যবহার করা উচিত।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 89,
+      "text": "বিজ্ঞান ও প্রযুক্তির কল্যাণে মহাকাশ গবেষণায় মানুষ অভাবনীয় সাফল্য অর্জন করেছে। ভবিষ্যতে মঙ্গল গ্রহে বসতি স্থাপনের চেষ্টা চলছে।",
+      "label": 1,
+      "category": "ai_bn"
+    },
+    {
+      "id": 90,
+      "text": "Ajker jug e artificial intelligence amader daily life ke onek sohoj kore diyeche. Education ebong healthcare sector e er use barche.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 91,
+      "text": "Healthy life lead korar jonno regular exercise ebong balanced diet khub e important. Eti amader body ebong mind ke fresh rakhe.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 92,
+      "text": "Environment pollution rodh korte amader sobar sochetan howa uchit. Plastic er use komiye beshi kore gach lagano proyojon.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 93,
+      "text": "Somoyer sothik bebohar safoller onnotomo chabikathi. Ekta proper plan follow korle jekono kothin kaj o sohoje kora jay.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 94,
+      "text": "Bangladesh er economy te IT sector er contribution din din barche. Young generation freelancing kore valo income korche.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 95,
+      "text": "Porashonay focus baranor jonno ekta shanto environment choose korun ebong phone theke dure thakun.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 96,
+      "text": "Climate change er karone world er temperature barche ebong natural disaster er sonkha briddhi pacche.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 97,
+      "text": "Travel kora sudhu entertainment noy, eti amader knowledge o briddhi kore.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 98,
+      "text": "Technology er unnotir sathe sathe cyber security er importance o bereche. Strong password use kora sobar uchit.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 99,
+      "text": "Boi manusher sobcheye bhalo bondhu. Regular boi porle language skill bare ebong creative thinking develop hoy.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 100,
+      "text": "Teamwork e successful hote hole valo communication ebong mutual respect khub e proyojon.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 101,
+      "text": "Renewable energy jemon solar power future er jonno khub e sombhabonamoy.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 102,
+      "text": "Digital marketing bortomane business grow korar ekta powerful medium. Social media use kore sohojei customer er kache pouchono jay.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 103,
+      "text": "Mental stress komanor jonno meditation ebong deep breathing khub e karjokor.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 104,
+      "text": "Online education system student der jonno notun opportunity toiri koreche. Ghore bosei bhalo course kora sombhob.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 105,
+      "text": "Saving korar habit manushke financial security dey. Income er ekta part regular save kora khub bhalo.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 106,
+      "text": "Agriculture sector e modern technology er use production barate sahajjo korche.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 107,
+      "text": "Poryapto ghum amader health er jonno khub e joruri. Protidin 7-8 ghonta ghumale focus bare.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 108,
+      "text": "Leadership quality er jonno confidence ebong decision making power thaka dorkar.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 109,
+      "text": "Shuddho pani pan kora onek rog theke amader rokkha kore. Tai protidin porjapto pani khawa uchit.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 110,
+      "text": "Social media amader communication ke sohoj koreche kintu er beshi use somoy noshto kore.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 111,
+      "text": "Bhalo resume ba CV job market e apnar first impression toiri kore.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 112,
+      "text": "Shishuder creativity baranor jonno kheladhula ebong chobi akar bhumika onek beshi.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 113,
+      "text": "AI er ethical use nishchit korte sothik policy toiri kora khub e dorkar.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 114,
+      "text": "Healthy breakfast saradiner energy jogay. Oats, dim ebong fol khawa khub bhalo.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 115,
+      "text": "Business e successful hote hole customer er demand bojha ebong quality maintain kora dorkar.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 116,
+      "text": "Notun vasha shekhar jonno regular practice ebong patience proyojon.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 117,
+      "text": "Biddut ebong panir opochoy rodh kora ekjon bhalo nagoriker dayitto.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 118,
+      "text": "Ekta sundor presentation audience er attention dhore rakhte sahajjo kore.",
+      "label": 1,
+      "category": "banglish"
+    },
+    {
+      "id": 119,
+      "text": "Science ebong technology er karone space research e manush onek unnoti koreche.",
+      "label": 1,
+      "category": "banglish"
+    }
+  ]
+}

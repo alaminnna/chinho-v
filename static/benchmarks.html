@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BENCHMARKS — CHINHO V2.0</title>
+  <meta name="description" content="Easy-to-read verified benchmark results (n=12,000) for Chinho v2 Bengali & Banglish AI text detector." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand" aria-label="Chinho Home">
+        <img src="./logo.png" alt="Chinho logo" class="brand-logo" width="24" height="24" />
+        <span class="brand-word">CHINHO</span>
+        <span class="mono-pill">V2.0</span>
+      </a>
+      <nav class="topbar-right" aria-label="Primary navigation">
+        <a href="/detect" class="nav-link">DETECTOR</a>
+        <a href="/benchmarks" class="nav-link is-active">BENCHMARKS</a>
+        <a href="/models" class="nav-link">MODELS</a>
+        <a href="/api" class="nav-link">API</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          <span id="themeLabel">LIGHT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell bench-main">
+    <!-- PLAIN-ENGLISH HEADER -->
+    <section class="bench-hero">
+      <span class="micro-label muted">VERIFIED KAGGLE TEST · 12,000 SAMPLES (6,000 HUMAN / 6,000 AI)</span>
+      <h1 class="bench-title">HOW ACCURATE IS <span class="title-blood-red">CHINHO?</span></h1>
+      <p class="bench-lead">
+        At a glance: Chinho gets <strong>~89 out of 100</strong> texts right.
+        On <strong>long text (120+ words)</strong>, false alarms drop to just <strong>4.9%</strong> — very short snippets are less reliable.
+      </p>
+      <a href="/models" class="micro-dl-link">DOWNLOAD V2 MODEL →</a>
+    </section>
+
+    <!-- 4 BIG CLEAR KPI CARDS -->
+    <section class="kpi-strip" aria-label="Key metrics summary">
+      <div class="kpi-card">
+        <span class="micro-label muted">OVERALL ACCURACY</span>
+        <span class="kpi-big" id="kpiAcc">88.6%</span>
+        <span class="kpi-hint">~89 of 100 texts right</span>
+      </div>
+      <div class="kpi-card">
+        <span class="micro-label muted">LONG TEXT FALSE ALARM</span>
+        <span class="kpi-big" id="kpiLongFpr">4.9%</span>
+        <span class="kpi-hint">Only ~5 of 100 humans flagged</span>
+      </div>
+      <div class="kpi-card">
+        <span class="micro-label muted">POETRY FALSE ALARM</span>
+        <span class="kpi-big" id="kpiPoetry">11.4%</span>
+        <span class="kpi-hint">Down from 17.0% in v1 (-5.6%)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="micro-label muted">MODEL SIZE</span>
+        <span class="kpi-big">7.27 MB</span>
+        <span class="kpi-hint">60% smaller than v1 (18.2 MB)</span>
+      </div>
+    </section>
+
+    <!-- QUICK READING GUIDE -->
+    <section class="guide-banner" aria-label="How to read these scores">
+      <div class="guide-item">
+        <span class="guide-dot"></span>
+        <span><strong>Accuracy / F1 Score:</strong> Higher is better (100% = perfect).</span>
+      </div>
+      <div class="guide-item">
+        <span class="guide-dot is-red"></span>
+        <span><strong>False Alarm (Human FPR):</strong> Human texts wrongly flagged as AI — lower is better.</span>
+      </div>
+    </section>
+
+    <!-- VISUAL BREAKDOWNS -->
+    <section class="bench-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title-bn">01 / BY TEXT LENGTH</h2>
+            <p class="panel-sub-bn">Longer text gives cleaner, more reliable results</p>
+          </div>
+          <span class="micro-label muted">BEST → RISKIEST</span>
+        </div>
+        <div id="lengthBars" class="ez-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title-bn">02 / BY WRITING TYPE</h2>
+            <p class="panel-sub-bn">Sorted from highest accuracy to lowest</p>
+          </div>
+          <span class="micro-label muted">7 CATEGORIES</span>
+        </div>
+        <div id="categoryBars" class="ez-list"></div>
+      </article>
+    </section>
+
+    <!-- V1 VS V2 CLEAN CARDS -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">03 / V1 → V2 → V3 → V4 — WHAT IMPROVED?</h2>
+          <p class="panel-sub-bn">Full model evolution across size, features, FPR, Banglish, and CPU speed</p>
+        </div>
+        <span class="micro-label muted">V1 → V4</span>
+      </div>
+      <div id="compareCards" class="compare-grid"></div>
+    </section>
+
+    <!-- SECTION 1: TRAINED CHINHO MODELS (SORTED BY LOWEST HUMAN FPR) -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">04 / TRAINED CHINHO MODELS</h2>
+          <p class="panel-sub-bn">Sorted by lowest Human FPR on the 100-sample OOD benchmark</p>
+        </div>
+        <span class="micro-label muted">RANKED BY HUMAN FPR</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>RANK</th>
+              <th>MODEL</th>
+              <th>SIZE / DEVICE</th>
+              <th>OVERALL F1</th>
+              <th title="Lower is better">HUMAN FPR <span class="th-sub">(Lower is better)</span></th>
+              <th>BANGLISH F1</th>
+              <th>POETRY FPR</th>
+              <th>LATENCY</th>
+              <th>BADGE / NOTE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-highlight">
+              <td class="mono"><strong>#1</strong></td>
+              <td><strong>Chinho v4 (thr=0.65)</strong></td>
+              <td class="mono">6.79 MB · CPU (INT8)</td>
+              <td class="mono">23.7%</td>
+              <td class="mono"><strong>70.0%</strong></td>
+              <td class="mono">9.8%</td>
+              <td class="mono"><strong>46.7%</strong></td>
+              <td class="mono">15.7 ms</td>
+              <td><span class="status-badge badge-verified">Recommended</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#2</strong></td>
+              <td>Chinho v4 (thr=0.50)</td>
+              <td class="mono">6.79 MB · CPU (INT8)</td>
+              <td class="mono">24.0%</td>
+              <td class="mono">78.0%</td>
+              <td class="mono">10.0%</td>
+              <td class="mono">60.0%</td>
+              <td class="mono">16.8 ms</td>
+              <td><span class="status-badge badge-pending">Balanced</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#3</strong></td>
+              <td>Chinho v3 (Distilled)</td>
+              <td class="mono">4.2 MB · CPU (INT8)</td>
+              <td class="mono">47.9%</td>
+              <td class="mono">84.0%</td>
+              <td class="mono">22.2%</td>
+              <td class="mono fpr-warn">100.0%</td>
+              <td class="mono">14.0 ms</td>
+              <td><span class="status-badge badge-pending">Legacy</span></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#4</strong></td>
+              <td>Chinho v2 (INT8 ONNX)</td>
+              <td class="mono">~7M · CPU (INT8)</td>
+              <td class="mono">47.1%</td>
+              <td class="mono">88.0%</td>
+              <td class="mono">47.6%</td>
+              <td class="mono">85.7%</td>
+              <td class="mono">25.4 ms</td>
+              <td><span class="status-badge badge-pending">Legacy</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-note">
+        Full-length Bengali test set (12,000 rows): Chinho v4 achieves <strong>0.8860 F1</strong> and <strong>8.47% Human FPR</strong>. OOD 100-sample benchmark tests very short text, Banglish, and poetry, where lower Human FPR is preferred.
+      </p>
+    </section>
+
+    <!-- SECTION 2: ALL MODELS VISUAL GRAPH & RANKED COMPARISON (FROM benchmarks.json) -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">05 / 120-SAMPLE HARD BENCHMARK (ALL MODELS)</h2>
+          <p class="panel-sub-bn">Exact 120-sample head-to-head run (Short BN, Banglish, Poetry, AI) — ranked by Composite Score</p>
+        </div>
+        <div class="filter-row" id="zsSortRow">
+          <button type="button" class="sample-pill is-selected" data-zssort="balanced">BALANCED</button>
+          <button type="button" class="sample-pill" data-zssort="overall_human_fpr">LOW FPR</button>
+          <button type="button" class="sample-pill" data-zssort="overall_f1">BY F1</button>
+          <button type="button" class="sample-pill" data-zssort="avg_latency_ms">BY SPEED</button>
+        </div>
+      </div>
+
+      <div id="factorWinners" class="factor-winners" aria-label="Best model by factor"></div>
+
+      <p class="score-formula">
+        <strong>COMPOSITE SCORE (0–100):</strong>
+        35% Overall F1 +
+        30% Human TNR <code>(100 − FPR)</code> +
+        20% Banglish F1 +
+        10% Poetry TNR <code>(100 − FPR)</code> +
+        5% Speed <code>clamp(100 − ms, 0, 100)</code>
+        · <span class="muted"><strong>↑ Higher better</strong> / <strong class="fpr-warn">↓ Lower better</strong></span>
+      </p>
+
+      <div id="zsGraph" class="zs-graph" aria-label="All models benchmark comparison graph"></div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>RANK</th>
+              <th>MODEL</th>
+              <th>DEVICE</th>
+              <th>OVERALL ↑</th>
+              <th>F1 ↑</th>
+              <th title="False Positive Rate — lower is better" class="fpr-warn">HUMAN ERR ↓</th>
+              <th>BANGLISH F1 ↑</th>
+              <th title="Poetry False Positive Rate — lower is better" class="fpr-warn">POETRY ERR ↓</th>
+              <th>LATENCY ↓</th>
+            </tr>
+          </thead>
+          <tbody id="zeroShotBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COLLAPSED METHODOLOGY & NOTES DRAWER -->
+    <details class="method-drawer">
+      <summary class="signals-summary">
+        <span class="micro-label">METHODOLOGY &amp; NOTES</span>
+        <span class="drawer-caret" aria-hidden="true">+</span>
+      </summary>
+      <div class="method-body">
+        <p><strong>Official In-Domain Test Set:</strong> <code>chinho_v2_dataset.csv</code> (<code>n = 12,000</code>: 6,000 Human / 6,000 AI). Human: P <code>0.8773</code> · R <code>0.8983</code> · F1 <code>0.8877</code>. AI: P <code>0.8958</code> · R <code>0.8743</code> · F1 <code>0.8850</code>.</p>
+        <p><strong>Zero-Shot Baseline Disclaimer:</strong> Base BERT models (BanglaBERT, XLM-R, mBERT) are not fine-tuned for AI detection, so their 100-sample scores reflect zero-shot baselines. On short 1–2 line out-of-distribution text, Chinho v2 also exhibits higher false positives at threshold <code>0.50</code>—which is why production enforces threshold <code>0.65</code> and an 80–100 word guideline.</p>
+        <p><strong>Reproduce External Baselines:</strong> Run <code>scripts/benchmark_models.py</code> to test fine-tuned classifiers or HTTP endpoints on the exact same test split and auto-populate <code>data/benchmarks.json</code>.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="shell footer">
+    <span>CHINHO V2.0 · TRANSPARENT BENCHMARKS · NO FAKE NUMBERS</span>
+    <span class="footer-links">
+      <a href="/">HOME</a>
+      <span>/</span>
+      <a href="/detect">DETECTOR</a>
+      <span>/</span>
+      <a href="/data/benchmarks.json" target="_blank" rel="noopener">RAW JSON</a>
+    </span>
+  </footer>
+
+  <script src="./benchmarks.js" defer></script>
+  <script src="./motion.js?v=2" defer></script>
+</body>
+</html>

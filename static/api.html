@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API — CHINHO V2.0</title>
+  <meta name="description" content="REST API documentation and interactive tester for Chinho v2 Bengali & Banglish AI text detector." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand" aria-label="Chinho Home">
+        <img src="./logo.png" alt="Chinho logo" class="brand-logo" width="24" height="24" />
+        <span class="brand-word">CHINHO</span>
+        <span class="mono-pill">V2.0</span>
+      </a>
+      <nav class="topbar-right" aria-label="Primary navigation">
+        <a href="/detect" class="nav-link">DETECTOR</a>
+        <a href="/benchmarks" class="nav-link">BENCHMARKS</a>
+        <a href="/models" class="nav-link">MODELS</a>
+        <a href="/api" class="nav-link is-active">API</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          <span id="themeLabel">LIGHT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell bench-main api-main" data-mobile-tab="test">
+    <section class="bench-hero">
+      <span class="micro-label muted">REST JSON API · NO API KEY REQUIRED</span>
+      <h1 class="bench-title">API REFERENCE</h1>
+      <p class="bench-lead">
+        Integrate Chinho v2 into any app with one HTTP request.
+        Base URL: <code id="baseUrl" class="inline-code">http://localhost:8080</code>
+      </p>
+    </section>
+
+    <!-- MOBILE-ONLY TAB BAR (hidden on PC) -->
+    <div class="mobile-api-tabs" role="tablist" aria-label="API view">
+      <button type="button" class="m-tab is-active" data-mtab="test" role="tab" aria-selected="true">TEST</button>
+      <button type="button" class="m-tab" data-mtab="code" role="tab" aria-selected="false">CODE</button>
+      <button type="button" class="m-tab" data-mtab="docs" role="tab" aria-selected="false">DOCS</button>
+    </div>
+
+    <!-- LIVE PLAYGROUND (top default on Phone, section 03 on PC) -->
+    <section class="panel api-sec sec-test" id="playground">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn"><span class="pc-num">03 / </span>LIVE PLAYGROUND</h2>
+          <p class="panel-sub-bn">Send a real <code>POST /api/detect</code> request and inspect JSON</p>
+        </div>
+        <span class="micro-label muted" id="pgStatus">READY</span>
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="sample-pill" id="mSampleBn">BENGALI</button>
+        <button type="button" class="sample-pill" id="mSampleMix">BANGLISH</button>
+        <button type="button" class="sample-pill" id="mPingHealth">GET /HEALTH</button>
+        <button type="button" class="sample-pill" id="mPingStats">GET /STATS</button>
+      </div>
+
+      <div class="editor-wrap">
+        <label for="pgText" class="sr-only">Text payload</label>
+        <textarea id="pgText" rows="4" spellcheck="false" placeholder="Paste Bengali or Banglish text to test...">আজ বৃষ্টি থামার পর জানালার পাশে বসে হঠাৎ পুরনো কথাগুলো মনে পড়ল। রাস্তার ওপারে চায়ের দোকানে তখন রেডিও বাজছিল।</textarea>
+      </div>
+
+      <div class="action-row">
+        <button id="pgSendBtn" class="cta-btn" type="button">SEND REQUEST</button>
+      </div>
+
+      <pre id="pgResponse" class="code-box" hidden></pre>
+    </section>
+
+    <!-- ENDPOINTS OVERVIEW (PC + Mobile DOCS tab) -->
+    <section class="panel api-sec sec-docs sec-endpoints">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn"><span class="pc-num">01 / </span>ENDPOINTS</h2>
+          <p class="panel-sub-bn">All responses are UTF-8 JSON</p>
+        </div>
+        <span class="micro-label muted">3 ROUTES</span>
+      </div>
+
+      <div class="endpoint-list">
+        <div class="endpoint-row">
+          <div class="ep-left">
+            <span class="method-pill is-post">POST</span>
+            <code class="ep-path">/api/detect</code>
+          </div>
+          <span class="ep-desc">Classify Bengali or Banglish text as <code>AI</code> or <code>HUMAN</code></span>
+          <a href="#playground" class="sample-pill cta-link" id="jumpTestBtn">TRY ↓</a>
+        </div>
+
+        <div class="endpoint-row">
+          <div class="ep-left">
+            <span class="method-pill">GET</span>
+            <code class="ep-path">/health</code>
+          </div>
+          <span class="ep-desc">Server readiness probe, model version, and threshold</span>
+          <button type="button" class="sample-pill" id="pingHealthBtn">TEST</button>
+        </div>
+
+        <div class="endpoint-row">
+          <div class="ep-left">
+            <span class="method-pill">GET</span>
+            <code class="ep-path">/api/stats</code>
+          </div>
+          <span class="ep-desc">Model metadata, scaler details, and runtime counters</span>
+          <button type="button" class="sample-pill" id="pingStatsBtn">TEST</button>
+        </div>
+      </div>
+
+      <pre id="quickJsonOut" class="code-box" hidden></pre>
+    </section>
+
+    <!-- CODE EXAMPLES (PC + Mobile CODE tab) -->
+    <section class="panel api-sec sec-code">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn"><span class="pc-num">02 / </span>QUICK START EXAMPLES</h2>
+          <p class="panel-sub-bn">Copy and run against this server</p>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="sample-pill is-selected" data-lang="curl">CURL</button>
+          <button type="button" class="sample-pill" data-lang="js">JS</button>
+          <button type="button" class="sample-pill" data-lang="py">PYTHON</button>
+          <button type="button" class="quiet-btn copy-sm" id="copySnippetBtn">COPY</button>
+        </div>
+      </div>
+      <pre id="snippetBox" class="code-box"></pre>
+    </section>
+
+    <!-- RESPONSE FIELDS & LIMITS (PC + Mobile DOCS tab) -->
+    <section class="bench-grid api-sec sec-docs sec-tables">
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title-bn"><span class="pc-num">04 / </span>RESPONSE FIELDS</h2>
+          <span class="micro-label muted">JSON</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>FIELD</th>
+                <th>TYPE</th>
+                <th>DESCRIPTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">probability</td><td class="mono">float</td><td>AI probability from <code>0.0</code> to <code>1.0</code></td></tr>
+              <tr><td class="mono">label</td><td class="mono">string</td><td><code>"AI"</code> or <code>"HUMAN"</code></td></tr>
+              <tr><td class="mono">confidence_tier</td><td class="mono">string</td><td><code>HIGH</code>, <code>MEDIUM</code>, or <code>LOW</code></td></tr>
+              <tr><td class="mono">word_count</td><td class="mono">int</td><td>Detected word count</td></tr>
+              <tr><td class="mono">threshold</td><td class="mono">float</td><td>Active cutoff (default <code>0.60</code>)</td></tr>
+              <tr><td class="mono">warning</td><td class="mono">string|null</td><td>Shown if text is under 30 words</td></tr>
+              <tr><td class="mono">script_breakdown</td><td class="mono">object</td><td>Bengali / Latin / digit ratios</td></tr>
+              <tr><td class="mono">signals</td><td class="mono">object</td><td>Burstiness, TTR, punctuation, tokens</td></tr>
+              <tr><td class="mono">latency_ms</td><td class="mono">float</td><td>Server inference time in ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title-bn"><span class="pc-num">05 / </span>LIMITS &amp; ERROR CODES</h2>
+          <span class="micro-label muted">HTTP</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>CODE</th>
+                <th>MEANING</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">200</td><td>Prediction completed cleanly</td></tr>
+              <tr><td class="mono">413</td><td>Text exceeds <code>100 KB</code> max payload</td></tr>
+              <tr><td class="mono">422</td><td>Empty or invalid JSON input</td></tr>
+              <tr><td class="mono">429</td><td>Rate limit hit (<code>30 req / 60s</code> per IP)</td></tr>
+              <tr><td class="mono">503</td><td>Concurrency slots busy — retry shortly</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <span>CHINHO V2.0 · IN-MEMORY INFERENCE ONLY · NO TEXT STORED</span>
+    <span class="footer-links">
+      <a href="/">HOME</a>
+      <span>/</span>
+      <a href="/detect">DETECTOR</a>
+      <span>/</span>
+      <a href="/benchmarks">BENCHMARKS</a>
+    </span>
+  </footer>
+
+  <script src="./api.js" defer></script>
+  <script src="./motion.js?v=2" defer></script>
+</body>
+</html>

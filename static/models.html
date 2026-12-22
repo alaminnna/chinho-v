@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MODELS — CHINHO V2.0</title>
+  <meta name="description" content="Download Chinho v2 quantized INT8 ONNX model, 28-feature scaler, and 16k SentencePiece BPE tokenizer with verified SHA-256 checksums." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="./theme-init.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand" aria-label="Chinho Home">
+        <img src="./logo.png" alt="Chinho logo" class="brand-logo" width="24" height="24" />
+        <span class="brand-word">CHINHO</span>
+        <span class="mono-pill">V2.0</span>
+      </a>
+      <nav class="topbar-right" aria-label="Primary navigation">
+        <a href="/detect" class="nav-link">DETECTOR</a>
+        <a href="/benchmarks" class="nav-link">BENCHMARKS</a>
+        <a href="/models" class="nav-link is-active">MODELS</a>
+        <a href="/api" class="nav-link">API</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          <span id="themeLabel">LIGHT</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell bench-main">
+    <section class="bench-hero">
+      <span class="micro-label muted">V2.0 · INT8 ONNX · DIRECT STREAMING DOWNLOAD</span>
+      <h1 class="bench-title">MODEL ARTIFACTS</h1>
+      <p class="bench-lead">
+        Run Chinho v2 offline anywhere with <code>onnxruntime</code> and <code>sentencepiece</code>.
+        Every file below is served straight from disk with verified SHA-256 checksums.
+      </p>
+    </section>
+
+    <!-- PRIMARY RECOMMENDED MODEL: CHINHO V4 -->
+    <section class="panel bundle-card" id="v4BundleCard" aria-label="Chinho v4 recommended release bundle">
+      <div class="bundle-meta">
+        <span class="micro-label muted">V4.0 · RECOMMENDED · LOWEST HUMAN FPR</span>
+        <h2 class="bundle-name" id="v4BundleName">chinho_v4_release.zip</h2>
+        <p class="bundle-sub" id="v4BundleSub">6.79 MB INT8 ONNX + 28-feature standard scaler + 16k SentencePiece BPE tokenizer (6.01 MB compressed / ~7.53 MB extracted)</p>
+        <div class="sha-row" id="v4BundleShaRow" hidden>
+          <span class="micro-label muted">SHA-256</span>
+          <code class="sha-text" id="v4BundleSha">—</code>
+          <button type="button" class="sample-pill sha-copy" id="v4BundleCopyBtn">COPY</button>
+        </div>
+      </div>
+      <a href="/download/bundle-v4" class="cta-btn cta-link bundle-dl-btn" download>DOWNLOAD V4 ↓</a>
+    </section>
+
+    <!-- ULTRA-LITE MODEL: CHINHO V3 FLASH -->
+    <section class="panel bundle-card" id="v3BundleCard" aria-label="Chinho v3 Flash release bundle">
+      <div class="bundle-meta">
+        <span class="micro-label muted">V3.0 · ULTRA-LITE &amp; FAST</span>
+        <h2 class="bundle-name" id="v3BundleName">chinho_v3_release.zip</h2>
+        <p class="bundle-sub" id="v3BundleSub">4.2 MB INT8 ONNX — distilled from BanglaBERT Teacher (3.77 MB compressed / 4.94 MB extracted)</p>
+        <div class="sha-row" id="v3BundleShaRow" hidden>
+          <span class="micro-label muted">SHA-256</span>
+          <code class="sha-text" id="v3BundleSha">—</code>
+          <button type="button" class="sample-pill sha-copy" id="v3BundleCopyBtn">COPY</button>
+        </div>
+      </div>
+      <a href="/download/bundle-v3" class="quiet-btn cta-link bundle-dl-btn" download>DOWNLOAD V3 FLASH ↓</a>
+    </section>
+
+    <!-- BALANCED MODEL: CHINHO V2 -->
+    <section class="panel bundle-card" aria-label="Chinho v2 balanced release bundle">
+      <div class="bundle-meta">
+        <span class="micro-label muted">V2.0 · BALANCED FOR BANGLISH &amp; POETRY</span>
+        <h2 class="bundle-name" id="bundleName">chinho_v2_release.zip</h2>
+        <p class="bundle-sub" id="bundleSub">7.27 MB INT8 ONNX + 28-feature standard scaler + 16k SentencePiece BPE tokenizer (6.43 MB compressed / ~8.02 MB extracted)</p>
+        <div class="sha-row" id="bundleShaRow" hidden>
+          <span class="micro-label muted">SHA-256</span>
+          <code class="sha-text" id="bundleSha">—</code>
+          <button type="button" class="sample-pill sha-copy" id="bundleCopyBtn">COPY</button>
+        </div>
+      </div>
+      <a href="/download/bundle" class="quiet-btn cta-link bundle-dl-btn" download>DOWNLOAD V2 ↓</a>
+    </section>
+
+    <!-- INDIVIDUAL ARTIFACT TABLE -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">01 / INDIVIDUAL ARTIFACTS</h2>
+          <p class="panel-sub-bn">Allowlisted runtime files with verified SHA-256 checksums</p>
+        </div>
+        <span class="micro-label muted" id="fileCountTag">4 FILES</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>FILE</th>
+              <th>SIZE</th>
+              <th>DESCRIPTION</th>
+              <th>SHA-256</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="artifactBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUICK-START PYTHON SNIPPET -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title-bn">02 / PYTHON QUICK START</h2>
+          <p class="panel-sub-bn">Load the downloaded INT8 ONNX model in 5 lines</p>
+        </div>
+        <button type="button" class="quiet-btn copy-sm" id="copyPyBtn">COPY</button>
+      </div>
+      <pre id="pyQuickStart" class="code-box">import json, numpy as np, onnxruntime as ort, sentencepiece as spm
+
+sp = spm.SentencePieceProcessor(model_file="tokenizer.model")
+scaler = json.load(open("scaler.json", encoding="utf-8"))
+sess = ort.InferenceSession("model_int8.onnx", providers=["CPUExecutionProvider"])
+# Normalize text (NFC + '৷' -> '।'), extract 28 features, scale & clamp [-6, 6], pad seq_len=256
+logit = sess.run(["logits"], {"input_ids": ids, "attention_mask": mask, "style_features": feats})[0][0]</pre>
+    </section>
+
+    <p class="bench-note">
+      Open / educational usage. Remember to apply Unicode NFC + replace alternative danda <code>৷</code> → <code>।</code> (U+0964) before both feature extraction and tokenization, and enforce threshold <code>0.65</code> for short Bengali inputs (&lt;80 words).
+    </p>
+  </main>
+
+  <footer class="shell footer">
+    <span>CHINHO V2.0 · IN-MEMORY INFERENCE ONLY · NO TEXT STORED</span>
+    <span class="footer-links">
+      <a href="/">HOME</a>
+      <span>/</span>
+      <a href="/detect">DETECTOR</a>
+      <span>/</span>
+      <a href="/benchmarks">BENCHMARKS</a>
+      <span>/</span>
+      <a href="/api/model-info" target="_blank" rel="noopener">MODEL INFO JSON</a>
+    </span>
+  </footer>
+
+  <script src="./models.js?v=2" defer></script>
+  <script src="./motion.js?v=2" defer></script>
+</body>
+</html>

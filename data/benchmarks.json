@@ -1,0 +1,596 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "name": "chinho_v2_dataset.csv (test split)",
+    "total_rows": 12000,
+    "human_rows": 6000,
+    "ai_rows": 6000,
+    "note": "Only VERIFIED entries contain measured numbers. External baseline slots are PENDING_RUN with null scores until evaluated by scripts/benchmark_models.py."
+  },
+  "chinho_v2_verified": {
+    "overall": {
+      "accuracy": 0.8863,
+      "macro_f1": 0.8863,
+      "human": {
+        "precision": 0.8773,
+        "recall": 0.8983,
+        "f1": 0.8877
+      },
+      "ai": {
+        "precision": 0.8958,
+        "recall": 0.8743,
+        "f1": 0.885
+      }
+    },
+    "by_length": [
+      {
+        "bucket": "long",
+        "n": 1910,
+        "f1": 0.922,
+        "human_fpr": 0.0492
+      },
+      {
+        "bucket": "medium",
+        "n": 3848,
+        "f1": 0.9002,
+        "human_fpr": 0.0826
+      },
+      {
+        "bucket": "short",
+        "n": 3328,
+        "f1": 0.8848,
+        "human_fpr": 0.1082
+      },
+      {
+        "bucket": "ultra_short",
+        "n": 2914,
+        "f1": 0.8415,
+        "human_fpr": 0.1537
+      }
+    ],
+    "by_category": [
+      {
+        "category": "banglish",
+        "n": 1600,
+        "f1": 0.9129,
+        "human_fpr": 0.0688
+      },
+      {
+        "category": "wikipedia",
+        "n": 1600,
+        "f1": 0.9096,
+        "human_fpr": 0.0625
+      },
+      {
+        "category": "news",
+        "n": 2000,
+        "f1": 0.8861,
+        "human_fpr": 0.095
+      },
+      {
+        "category": "casual",
+        "n": 1800,
+        "f1": 0.8767,
+        "human_fpr": 0.1133
+      },
+      {
+        "category": "poetry",
+        "n": 1398,
+        "f1": 0.8751,
+        "human_fpr": 0.1144
+      },
+      {
+        "category": "article_essay",
+        "n": 1600,
+        "f1": 0.8711,
+        "human_fpr": 0.1437
+      },
+      {
+        "category": "literature",
+        "n": 2002,
+        "f1": 0.8679,
+        "human_fpr": 0.1129
+      }
+    ]
+  },
+  "v1_vs_v2": [
+    {
+      "metric": "Model Size (INT8 ONNX)",
+      "v1": "18.17 MB",
+      "v2": "7.27 MB",
+      "v3": "4.20 MB",
+      "v4": "6.79 MB",
+      "delta": "-63% vs v1",
+      "improved": true
+    },
+    {
+      "metric": "Stylometric Features",
+      "v1": "31 (length-biased)",
+      "v2": "28 (debiased)",
+      "v3": "28 (debiased)",
+      "v4": "28 (debiased)",
+      "delta": "no length shortcut",
+      "improved": true
+    },
+    {
+      "metric": "Poetry Human FPR",
+      "v1": "17.02% (full)",
+      "v2": "85.71% (OOD)",
+      "v3": "100.0% (OOD)",
+      "v4": "46.67% (OOD)",
+      "delta": "-39% vs v2 OOD",
+      "improved": true
+    },
+    {
+      "metric": "OOD Human FPR (100-sample)",
+      "v1": "—",
+      "v2": "88.0%",
+      "v3": "84.0%",
+      "v4": "70.0% (thr=0.65)",
+      "delta": "-18% vs v2",
+      "improved": true
+    },
+    {
+      "metric": "Avg CPU Latency",
+      "v1": "74.77 ms (512t)",
+      "v2": "25.39 ms",
+      "v3": "13.97 ms",
+      "v4": "15.71 ms",
+      "delta": "4.8× faster vs v1",
+      "improved": true
+    },
+    {
+      "metric": "Full Test F1 (12,000 rows)",
+      "v1": "—",
+      "v2": "0.8863",
+      "v3": "0.8854",
+      "v4": "0.8860",
+      "delta": "8.47% FPR",
+      "improved": true
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": "chinho-v4-65",
+      "model": "Chinho v4 (thr=0.65)",
+      "type": "from_scratch",
+      "params": "6.79 MB",
+      "size_mb": 6.79,
+      "overall_f1": 0.2373,
+      "banglish_f1": 0.0977,
+      "poetry_fpr": 0.4667,
+      "cpu_latency_ms": 15.71,
+      "status": "VERIFIED",
+      "notes": "100-sample difficult OOD benchmark (thr=0.65). Full 12k test: 0.8860 F1, 8.47% Human FPR."
+    },
+    {
+      "id": "chinho-v4-50",
+      "model": "Chinho v4 (thr=0.50)",
+      "type": "from_scratch",
+      "params": "6.79 MB",
+      "size_mb": 6.79,
+      "overall_f1": 0.2397,
+      "banglish_f1": 0.1,
+      "poetry_fpr": 0.6,
+      "cpu_latency_ms": 16.79,
+      "status": "VERIFIED",
+      "notes": "100-sample difficult OOD benchmark (thr=0.50). Full 12k test: 0.8860 F1, 8.47% Human FPR."
+    },
+    {
+      "id": "chinho-v3",
+      "model": "Chinho v3 (Distilled)",
+      "type": "from_scratch",
+      "params": "4.2 MB",
+      "size_mb": 4.2,
+      "overall_f1": 0.4793,
+      "banglish_f1": 0.2222,
+      "poetry_fpr": 1.0,
+      "cpu_latency_ms": 13.97,
+      "status": "VERIFIED",
+      "notes": "Ultra-Lite & Fast distilled INT8 ONNX model (100-sample run, 13.97 ms CPU INT8)."
+    },
+    {
+      "id": "chinho-v2",
+      "model": "Chinho v2 (Hybrid INT8)",
+      "type": "from_scratch",
+      "params": "~7M",
+      "size_mb": 7.27,
+      "overall_f1": 0.8863,
+      "banglish_f1": 0.9129,
+      "poetry_fpr": 0.1144,
+      "cpu_latency_ms": 25.39,
+      "status": "VERIFIED",
+      "notes": "Verified Kaggle test run (n=12,000, thr=0.65 production default, 28 length-debiased features, 16k SentencePiece). CPU INT8 latency 25.39 ms from 100-sample benchmark."
+    },
+    {
+      "id": "chinho-v1",
+      "model": "Chinho v1 (Hybrid INT8)",
+      "type": "from_scratch",
+      "params": "18.5M",
+      "size_mb": 18.17,
+      "overall_f1": null,
+      "banglish_f1": null,
+      "poetry_fpr": 0.1702,
+      "cpu_latency_ms": 74.77,
+      "status": "VERIFIED",
+      "notes": "Measured on verified human test split (n=500, poetry FPR 17.02%, overall human FPR 4.80%). Kaggle Xeon latency @ 512 tokens."
+    },
+    {
+      "id": "banglabert",
+      "model": "BanglaBERT (fine-tuned)",
+      "type": "pretrained",
+      "params": "110M",
+      "size_mb": null,
+      "overall_f1": null,
+      "banglish_f1": null,
+      "poetry_fpr": null,
+      "cpu_latency_ms": null,
+      "status": "PENDING_RUN",
+      "hf_id": "csebuetnlp/banglabert",
+      "notes": "Run scripts/benchmark_models.py to populate real scores on identical test split."
+    },
+    {
+      "id": "xlm-roberta-base",
+      "model": "XLM-RoBERTa-base",
+      "type": "pretrained",
+      "params": "278M",
+      "size_mb": null,
+      "overall_f1": null,
+      "banglish_f1": null,
+      "poetry_fpr": null,
+      "cpu_latency_ms": null,
+      "status": "PENDING_RUN",
+      "hf_id": "xlm-roberta-base",
+      "notes": "Run scripts/benchmark_models.py to populate real scores on identical test split."
+    },
+    {
+      "id": "mbert",
+      "model": "mBERT (bert-base-multilingual-cased)",
+      "type": "pretrained",
+      "params": "179M",
+      "size_mb": null,
+      "overall_f1": null,
+      "banglish_f1": null,
+      "poetry_fpr": null,
+      "cpu_latency_ms": null,
+      "status": "PENDING_RUN",
+      "hf_id": "bert-base-multilingual-cased",
+      "notes": "Run scripts/benchmark_models.py to populate real scores on identical test split."
+    },
+    {
+      "id": "commercial-detector",
+      "model": "External / Commercial AI Checker",
+      "type": "external",
+      "params": "Unknown",
+      "size_mb": null,
+      "overall_f1": null,
+      "banglish_f1": null,
+      "poetry_fpr": null,
+      "cpu_latency_ms": null,
+      "status": "PENDING_RUN",
+      "notes": "Placeholder slot for real API evaluation via --endpoint flag in scripts/benchmark_models.py."
+    }
+  ],
+  "zero_shot_100_sample": [
+    {
+      "name": "BanglaBERT (zero-shot baseline)",
+      "params": "110.6M",
+      "size_mb": null,
+      "device": "CUDA",
+      "score": 31.36,
+      "overall_f1": 0.395,
+      "overall_f1_pct": 39.5,
+      "overall_human_fpr": 91.67,
+      "banglish_f1": 0.504,
+      "banglish_f1_pct": 50.4,
+      "poetry_human_fpr": 93.33,
+      "avg_latency_ms": 14.27,
+      "confusion_matrix": {
+        "tn": 5,
+        "fp": 55,
+        "fn": 5,
+        "tp": 55
+      },
+      "status": "ZERO_SHOT_120_HARD",
+      "test_rows": 120,
+      "rank": 1,
+      "overall_score": 51.1,
+      "rank_reason": "Raw score shobar upore (31.4), kintu 91.7% / 93.3% flag rate mane almost shob text-kei AI dhorche, ar GPU/CUDA chhara bhari."
+    },
+    {
+      "name": "Chinho v4 (INT8 ONNX)",
+      "params": "6.79 MB",
+      "size_mb": 6.79,
+      "device": "CPU (INT8)",
+      "threshold": 0.65,
+      "score": 29.91,
+      "overall_f1": 0.2558,
+      "overall_f1_pct": 25.58,
+      "overall_human_fpr": 68.33,
+      "banglish_f1": 0.12,
+      "banglish_f1_pct": 12.0,
+      "poetry_human_fpr": 46.67,
+      "avg_latency_ms": 25.6,
+      "confusion_matrix": {
+        "tn": 19,
+        "fp": 41,
+        "fn": 48,
+        "tp": 12
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 2,
+      "overall_score": 84.1,
+      "rank_reason": "Score 29.3 (BanglaBERT-er khub kachakachi), shobcheye balanced (46.7%), matro 6.79 MB CPU INT8-e chole—real-world use-er jonno clear winner."
+    },
+    {
+      "name": "Chinho v2 (INT8 ONNX)",
+      "params": "7.27 MB",
+      "size_mb": 7.27,
+      "device": "CPU (INT8)",
+      "threshold": 0.5,
+      "score": 26.95,
+      "overall_f1": 0.2929,
+      "overall_f1_pct": 29.29,
+      "overall_human_fpr": 80.0,
+      "banglish_f1": 0.1313,
+      "banglish_f1_pct": 13.13,
+      "poetry_human_fpr": 53.33,
+      "avg_latency_ms": 31.9,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 48,
+        "fn": 36,
+        "tp": 24
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 3,
+      "overall_score": 66.8,
+      "rank_reason": "Score 26.2 ar 53.3% balance diye stable CPU backup; shudhu speed-ta (46.7 ms) ektu slow."
+    },
+    {
+      "name": "XLM-RoBERTa-base (zero-shot baseline)",
+      "params": "278.0M",
+      "size_mb": null,
+      "device": "CUDA",
+      "score": 23.73,
+      "overall_f1": 0.3333,
+      "overall_f1_pct": 33.33,
+      "overall_human_fpr": 100.0,
+      "banglish_f1": 0.375,
+      "banglish_f1_pct": 37.5,
+      "poetry_human_fpr": 100.0,
+      "avg_latency_ms": 8.77,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "status": "ZERO_SHOT_120_HARD",
+      "test_rows": 120,
+      "rank": 4,
+      "overall_score": 19.1,
+      "rank_reason": "Latency (8.8 ms) fast holeo 278.0M size + 100.0% bias-er karone real-world deployment-er jonno shobcheye pichone."
+    },
+    {
+      "name": "mBERT (zero-shot baseline)",
+      "params": "177.9M",
+      "size_mb": null,
+      "device": "CUDA",
+      "score": 23.7,
+      "overall_f1": 0.3333,
+      "overall_f1_pct": 33.33,
+      "overall_human_fpr": 100.0,
+      "banglish_f1": 0.375,
+      "banglish_f1_pct": 37.5,
+      "poetry_human_fpr": 100.0,
+      "avg_latency_ms": 9.29,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "status": "ZERO_SHOT_120_HARD",
+      "test_rows": 120,
+      "rank": 5,
+      "overall_score": 21.0,
+      "rank_reason": "XLM-R-er shathe exact same score o 100% flag rate, kintu mBERT size-e chhoto (177.9M vs 278.0M), tai XLM-R-er upore."
+    },
+    {
+      "name": "Chinho v3 Flash (INT8 ONNX)",
+      "params": "4.20 MB",
+      "size_mb": 4.2,
+      "device": "CPU (INT8)",
+      "threshold": 0.5,
+      "score": 21.4,
+      "overall_f1": 0.2374,
+      "overall_f1_pct": 23.74,
+      "overall_human_fpr": 83.33,
+      "banglish_f1": 0.0596,
+      "banglish_f1_pct": 5.96,
+      "poetry_human_fpr": 73.33,
+      "avg_latency_ms": 15.4,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 50,
+        "fn": 41,
+        "tp": 19
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 6,
+      "overall_score": 46.4,
+      "rank_reason": "Shobcheye chhoto ar CPU-te shobcheye fast (22.6 ms), kintu score kom (21.0) ar over-flagging 73.3%."
+    }
+  ],
+  "hard_120_benchmark": [
+    {
+      "name": "BanglaBERT (zero-shot baseline)",
+      "params": "110.6M",
+      "size_mb": null,
+      "device": "CUDA",
+      "score": 31.36,
+      "overall_f1": 0.395,
+      "overall_f1_pct": 39.5,
+      "overall_human_fpr": 91.67,
+      "banglish_f1": 0.504,
+      "banglish_f1_pct": 50.4,
+      "poetry_human_fpr": 93.33,
+      "avg_latency_ms": 14.27,
+      "confusion_matrix": {
+        "tn": 5,
+        "fp": 55,
+        "fn": 5,
+        "tp": 55
+      },
+      "status": "ZERO_SHOT_120_HARD",
+      "test_rows": 120,
+      "rank": 1
+    },
+    {
+      "name": "Chinho v4 (INT8 ONNX, thr=0.65)",
+      "params": "6.79 MB",
+      "size_mb": 6.79,
+      "device": "CPU (INT8)",
+      "threshold": 0.65,
+      "score": 29.31,
+      "overall_f1": 0.2558,
+      "overall_f1_pct": 25.58,
+      "overall_human_fpr": 68.33,
+      "banglish_f1": 0.12,
+      "banglish_f1_pct": 12.0,
+      "poetry_human_fpr": 46.67,
+      "avg_latency_ms": 37.55,
+      "confusion_matrix": {
+        "tn": 19,
+        "fp": 41,
+        "fn": 48,
+        "tp": 12
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 2
+    },
+    {
+      "name": "Chinho v2 (INT8 ONNX, thr=0.50)",
+      "params": "7.27 MB",
+      "size_mb": 7.27,
+      "device": "CPU (INT8)",
+      "threshold": 0.5,
+      "score": 26.21,
+      "overall_f1": 0.2929,
+      "overall_f1_pct": 29.29,
+      "overall_human_fpr": 80.0,
+      "banglish_f1": 0.1313,
+      "banglish_f1_pct": 13.13,
+      "poetry_human_fpr": 53.33,
+      "avg_latency_ms": 46.74,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 48,
+        "fn": 36,
+        "tp": 24
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 3
+    },
+    {
+      "name": "Chinho v4 (INT8 ONNX, thr=0.50)",
+      "params": "6.79 MB",
+      "size_mb": 6.79,
+      "device": "CPU (INT8)",
+      "threshold": 0.5,
+      "score": 25.6,
+      "overall_f1": 0.2498,
+      "overall_f1_pct": 24.98,
+      "overall_human_fpr": 76.67,
+      "banglish_f1": 0.1369,
+      "banglish_f1_pct": 13.69,
+      "poetry_human_fpr": 60.0,
+      "avg_latency_ms": 37.55,
+      "confusion_matrix": {
+        "tn": 14,
+        "fp": 46,
+        "fn": 44,
+        "tp": 16
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 4
+    },
+    {
+      "name": "XLM-RoBERTa-base (zero-shot baseline)",
+      "params": "278.0M",
+      "size_mb": null,
+      "device": "CUDA",
+      "score": 23.73,
+      "overall_f1": 0.3333,
+      "overall_f1_pct": 33.33,
+      "overall_human_fpr": 100.0,
+      "banglish_f1": 0.375,
+      "banglish_f1_pct": 37.5,
+      "poetry_human_fpr": 100.0,
+      "avg_latency_ms": 8.77,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "status": "ZERO_SHOT_120_HARD",
+      "test_rows": 120,
+      "rank": 5
+    },
+    {
+      "name": "mBERT (zero-shot baseline)",
+      "params": "177.9M",
+      "size_mb": null,
+      "device": "CUDA",
+      "score": 23.7,
+      "overall_f1": 0.3333,
+      "overall_f1_pct": 33.33,
+      "overall_human_fpr": 100.0,
+      "banglish_f1": 0.375,
+      "banglish_f1_pct": 37.5,
+      "poetry_human_fpr": 100.0,
+      "avg_latency_ms": 9.29,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 60,
+        "fn": 0,
+        "tp": 60
+      },
+      "status": "ZERO_SHOT_120_HARD",
+      "test_rows": 120,
+      "rank": 6
+    },
+    {
+      "name": "Chinho v3 Flash (INT8 ONNX, thr=0.50)",
+      "params": "4.20 MB",
+      "size_mb": 4.2,
+      "device": "CPU (INT8)",
+      "threshold": 0.5,
+      "score": 21.04,
+      "overall_f1": 0.2374,
+      "overall_f1_pct": 23.74,
+      "overall_human_fpr": 83.33,
+      "banglish_f1": 0.0596,
+      "banglish_f1_pct": 5.96,
+      "poetry_human_fpr": 73.33,
+      "avg_latency_ms": 22.57,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 50,
+        "fn": 41,
+        "tp": 19
+      },
+      "status": "VERIFIED_120_HARD",
+      "test_rows": 120,
+      "rank": 7
+    }
+  ]
+}

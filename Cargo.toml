@@ -1,0 +1,27 @@
+[package]
+name = "chinho"
+version = "2.0.0"
+edition = "2021"
+description = "Chinho (চিহ্ন) v2.0 — Fast, lightweight Bengali AI vs. Human Text Detector powered by ONNX Runtime, SentencePiece BPE, and Rust"
+license = "MIT"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "cors", "trace", "compression-gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "download-binaries", "tls-rustls", "copy-dylibs"] }
+ndarray = "0.17"
+unicode-normalization = "0.1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

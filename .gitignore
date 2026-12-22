@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target/
+
+# Environment & secrets
+.env
+.env.*
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Note: models/ holds the compact 19.9 MB INT8 deployment bundle required by Docker/Render.
+# Uncomment the lines below if you prefer downloading models at build time instead.
+# models/*.onnx
+# models/tokenizer.json
