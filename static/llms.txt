@@ -1,0 +1,24 @@
+# Chinho (চিহ্ন) — Bangla & Banglish AI Text Detector
+
+> Chinho is a free, lightweight, privacy-first Bangla (Bengali) and Banglish AI text checker and detector. It runs quantized INT8 ONNX models (4.2–7.3 MB) trained from scratch with 28 length-debiased stylometric features on a Rust Axum backend. No user text is ever stored.
+
+Canonical URL: https://chinho.asf.run/
+
+## Core Pages
+
+- [Home](https://chinho.asf.run/): Overview of Chinho, pipeline architecture, key specs, and frequently asked questions about checking Bangla text for AI.
+- [Bangla AI Checker / Detector](https://chinho.asf.run/detect): Interactive detector supporting Bengali and Banglish input across three hot-loaded INT8 ONNX models (Chinho v4, Chinho v3 Flash, and Chinho v2) with burstiness and stylometric breakdowns.
+- [Benchmarks](https://chinho.asf.run/benchmarks): Verified evaluation results on the 12,000-row Bengali test set and the 120-sample hard head-to-head benchmark comparing Chinho v4, v3 Flash, and v2 against zero-shot BanglaBERT, XLM-RoBERTa-base, and mBERT.
+- [Download Models](https://chinho.asf.run/models): Direct streaming downloads for `chinho_v4_release.zip` (6.01 MB), `chinho_v3_release.zip` (3.77 MB), and `chinho_v2_release.zip` (6.43 MB) with SHA-256 checksums.
+- [REST API Docs](https://chinho.asf.run/api): API documentation and live tester for `POST /api/detect`, `GET /api/model-info`, and `GET /health`.
+
+## Models
+
+- **Chinho v4 (Recommended, default):** 6.79 MB INT8 ONNX — lowest Human FPR (68.3%) and Poetry FPR (46.7%) on the 120-sample hard benchmark; 0.8860 F1 / 8.47% Human FPR on the 12,000-row full-length Bengali test set.
+- **Chinho v3 Flash:** 4.20 MB INT8 ONNX — smallest and fastest CPU model (~15.4–24.3 ms).
+- **Chinho v2:** 7.27 MB INT8 ONNX — balanced backup with 88.63% accuracy on the 12,000-row test set and 4.92% Human FPR on long Bengali text (120+ words).
+
+## Source & License
+
+- GitHub: https://github.com/alaminnna/chinho-v
+- License: MIT

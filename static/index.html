@@ -57,6 +57,39 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Chinho (চিহ্ন) Bangla AI Checker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chinho is a free, open-source Bangla and Banglish AI text detector built with Rust, Axum, and quantized INT8 ONNX models. Unlike large GPU-only classifiers, Chinho runs a 6.79 MB hybrid transformer paired with 28 length-debiased stylometric features to estimate whether Bengali text is AI-generated or human-written in milliseconds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I check if Bangla text is written by AI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the Chinho detector, paste at least 80 to 100 words of Bengali or Banglish text, choose a model (Chinho v4 is recommended), and click Analyze. Chinho returns an AI probability score, a Human or AI verdict, sentence burstiness metrics, lexical diversity, and script ratios instantly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Chinho store my text or support Banglish?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chinho performs strictly in-memory inference and never stores, logs, or trains on user text. It supports standard Bengali script, mixed Banglish text, and multiple writing styles including news, essays, literature, casual notes, and poetry, using dynamic thresholds to minimize false positives on short inputs."
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -156,6 +189,34 @@
           <span class="micro-label muted">03</span>
           <h3 class="arch-title">HYBRID ONNX INT8</h3>
           <p class="arch-desc">Dual-branch transformer + stylometric MLP quantized to 7.27 MB INT8, served in-memory via Rust Axum + ORT.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GEO & FAQ SECTION (Clean Nothing OS Hairline Grid) -->
+    <section class="arch-section reveal-on-scroll" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <h2 id="faq-heading" class="micro-label">FREQUENTLY ASKED QUESTIONS</h2>
+        <span class="micro-label muted">UPDATED <time datetime="2026-12-23">2026-12-23</time></span>
+      </div>
+
+      <div class="arch-flow">
+        <article class="arch-step">
+          <span class="micro-label muted">Q1</span>
+          <h3 class="arch-title">What is Chinho (চিহ্ন) Bangla AI Checker?</h3>
+          <p class="arch-desc">Chinho is a free, open-source Bangla and Banglish AI text detector built with Rust, Axum, and quantized INT8 ONNX models. Unlike large GPU-only classifiers, Chinho runs a 6.79 MB hybrid transformer paired with 28 length-debiased stylometric features to estimate whether Bengali text is AI-generated or human-written in milliseconds.</p>
+        </article>
+
+        <article class="arch-step">
+          <span class="micro-label muted">Q2</span>
+          <h3 class="arch-title">How do I check if Bangla text is AI-generated?</h3>
+          <p class="arch-desc">Open the Chinho detector, paste at least 80 to 100 words of Bengali or Banglish text, choose a model (Chinho v4 is recommended), and click Analyze. Chinho returns an AI probability score, a Human or AI verdict, sentence burstiness metrics, lexical diversity, and script ratios instantly.</p>
+        </article>
+
+        <article class="arch-step">
+          <span class="micro-label muted">Q3</span>
+          <h3 class="arch-title">Does Chinho store text or support Banglish?</h3>
+          <p class="arch-desc">Chinho performs strictly in-memory inference and never stores, logs, or trains on user text. It supports standard Bengali script, mixed Banglish text, and multiple writing styles including news, essays, literature, casual notes, and poetry, using dynamic thresholds to minimize false positives on short inputs.</p>
         </article>
       </div>
     </section>
