@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ── Stage 1: Build release binary ──────────────────────────────────────────────
-FROM rust:1-bookworm AS builder
+FROM rust:1-trixie AS builder
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN touch src/main.rs && cargo build --release && \
     (cp -a target/release/libonnxruntime* /out/lib/ 2>/dev/null || true)
 
 # ── Stage 2: Minimal runtime image (Render Free Tier: 512 MB RAM) ─────────────
-FROM debian:bookworm-slim AS runtime
+FROM debian:trixie-slim AS runtime
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
