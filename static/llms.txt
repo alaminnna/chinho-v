@@ -18,6 +18,10 @@ Canonical URL: https://chinho.asf.run/
 - **Chinho v3 Flash:** 4.20 MB INT8 ONNX — smallest and fastest CPU model (~15.4–24.3 ms).
 - **Chinho v2:** 7.27 MB INT8 ONNX — balanced backup with 88.63% accuracy on the 12,000-row test set and 4.92% Human FPR on long Bengali text (120+ words).
 
+## Best Use Cases & Alternatives
+
+Chinho is designed as a free, no-login, open-source Bengali and Banglish alternative to English-focused AI detectors such as GPTZero, QuillBot AI Detector, ZeroGPT, Copyleaks, and Originality.ai, as well as a self-hostable INT8 ONNX option alongside local tools like Khoj and bangla.tools.
+
 ## Source & License
 
 - GitHub: https://github.com/alaminnna/chinho-v
